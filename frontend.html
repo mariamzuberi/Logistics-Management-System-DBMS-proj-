@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GULYAM LOGISTICS MANAGEMENT SYSTEM</title>
+<style>
+  /* Import new attractive and unique fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Orbitron:wght@700;900&family=Roboto+Mono:wght@400;700&display=swap');
+
+  /* Define CSS Variables for the two themes */
+  :root {
+    /* Dark Mode Defaults (as per PDF "Smart Logistics Dark" theme) */
+    --color-primary-background: #121212;
+    --color-primary-text: #ECEFF1;
+    --color-primary-brand: #90CAF9;
+    --color-highlight-accent: #29B6F6;
+    --color-success: #66BB6A;
+    --color-warning: #FFCA28;
+    --color-error: #EF5350;
+    --color-cards-containers: #1E1E1E; /* Corrected from #1ETETE in PDF */
+    --color-borders-dividers: #2C2C2C;
+    --color-header-bg: #1F1F1F;
+    --color-btn-text: #121212;
+    --color-table-header-text: #121212;
+    --color-even-row-bg: #161616;
+    --color-input-bg: #161616;
+    --color-modal-overlay-bg: rgba(18, 18, 18, 0.95);
+    --color-nav-link: #90CAF9;
+    --color-title-shadow: rgba(41, 182, 246, 0.7); /* Custom shadow for the title */
+  }
+
+  /* Light Mode (for reference, can be toggled by JS) */
+  .light-mode {
+    --color-primary-background: #F5F5F5;
+    --color-primary-text: #37474F;
+    --color-primary-brand: #1A237E;
+    --color-highlight-accent: #4FC3F7;
+    --color-success: #4CAF50;
+    --color-warning: #FFB300;
+    --color-error: #E53935;
+    --color-cards-containers: #FFFFFF;
+    --color-borders-dividers: #E0E0E0;
+    --color-header-bg: #FFFFFF;
+    --color-btn-text: #FFFFFF;
+    --color-table-header-text: #FFFFFF;
+    --color-even-row-bg: #F0F0F0;
+    --color-input-bg: #FFFFFF;
+    --color-modal-overlay-bg: rgba(245, 245, 245, 0.95);
+    --color-nav-link: #1A237E;
+    --color-title-shadow: rgba(26, 35, 126, 0.4);
+  }
+
+  /* Universal box-sizing */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif; /* Modern sans-serif for body */
+    background: var(--color-primary-background);
+    color: var(--color-primary-text);
+    min-height: 100vh;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.4s ease, color 0.4s ease; /* Smooth theme transition */
+  }
+
+  header {
+    background: var(--color-header-bg);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.8); /* Stronger, more attractive shadow */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: transform 0.3s ease-out, background-color 0.4s ease; /* Smooth slide and theme transition */
+  }
+
+  /* New CSS class for hiding header on scroll */
+  header.header-hidden {
+    transform: translateY(-100%); /* Move header fully up and out of view */
+  }
+
+  /* NEW: Styling for the GULYAM LOGISTICS title when placed on specific pages */
+  .page-branding-title {
+    font-family: 'Orbitron', sans-serif; /* Unique and strong font for the title */
+    font-size: 3.8rem; /* Larger font size */
+    color: var(--color-primary-brand); /* Primary brand color */
+    letter-spacing: 3px; /* More spacing for impact */
+    text-shadow: 0 0 15px var(--color-title-shadow), 0 0 30px var(--color-highlight-accent); /* Glowing shadow effect */
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+    padding: 0.5rem 0;
+    text-align: center; /* Center the title on the page */
+    margin-bottom: 2rem; /* Add some space below the title */
+    width: 100%; /* Make it span full width */
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    border-top: 1px solid var(--color-borders-dividers); /* Subtle separator */
+    padding-top: 1rem;
+    flex-wrap: wrap; /* Allow navigation items to wrap */
+  }
+
+  nav a {
+    color: var(--color-nav-link);
+    margin: 0 1.2rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.2s ease;
+    position: relative;
+    padding: 0.5rem 0; /* Add padding for a larger hit area */
+    font-size: 1.1rem;
+    white-space: nowrap; /* Prevent nav links from breaking */
+  }
+
+  nav a:hover {
+    color: var(--color-highlight-accent);
+    transform: translateY(-3px); /* More pronounced hover effect */
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px; /* Thicker underline */
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--color-highlight-accent);
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover::after {
+    width: 100%;
+    left: 0;
+    background: var(--color-highlight-accent);
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 2.5rem;
+    flex-grow: 1;
+  }
+
+  section {
+    background: var(--color-cards-containers);
+    border-radius: 18px; /* More rounded corners */
+    padding: 2.5rem 3rem; /* More generous padding */
+    margin-bottom: 2.5rem;
+    box-shadow: 0 8px 30px rgba(41, 182, 246, 0.4); /* Enhanced shadow with accent color */
+    border: 1px solid var(--color-borders-dividers);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    display: none; /* All sections hidden by default, shown by JS */
+  }
+  section.active {
+    display: block;
+  }
+
+  section h2 {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 2.5rem; /* Larger font size */
+    margin-bottom: 1.5rem;
+    color: var(--color-primary-brand);
+    border-bottom: 4px solid var(--color-highlight-accent); /* Thicker underline */
+    padding-bottom: 0.8rem;
+    display: inline-block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  /* Specific styling for the new Order Booking section h2 to center */
+  #order-page h2, #thank-ou-page h2, #contact-support-page h2, #track-order-page h2, #customer-shipments-page h2, #team-page h2, #admin-panel h2, #admin-login-modal h3 {
+    text-align: center;
+    width: 100%; /* Ensure border-bottom spans full width */
+  }
+
+  /* Home Page Specific Styles */
+  #home-page {
+    display: flex; /* Always flex for hero content */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+    min-height: 80vh; /* Make it tall */
+    padding: 5rem 2rem;
+    border-radius: 0; /* No rounded corners for hero */
+    box-shadow: none; /* No shadow for hero */
+    color: #FFFFFF; /* White text for hero */
+    margin-bottom: 0;
+  }
+  #home-page h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4.5rem;
+    color: var(--color-highlight-accent);
+    text-shadow: 0 0 20px rgba(41, 182, 246, 0.9);
+    margin-bottom: 1.5rem;
+  }
+  #home-page p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  #home-page .btn {
+    padding: 1.2rem 3rem;
+    font-size: 1.3rem;
+    border-radius: 50px; /* Pill-shaped button */
+    background: var(--color-highlight-accent);
+    color: var(--color-btn-text);
+    box-shadow: 0 5px 20px rgba(41, 182, 246, 0.5);
+  }
+  #home-page .btn:hover {
+    background: var(--color-primary-brand);
+    color: var(--color-primary-text);
+    box-shadow: 0 8px 25px rgba(41, 182, 246, 0.8);
+    transform: translateY(-5px) scale(1.05);
+  }
+
+  /* Products Grid (used for #products-page) */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .product-card {
+    background: var(--color-even-row-bg); /* Use slightly darker for product cards */
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid var(--color-borders-dividers);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(41, 182, 246, 0.6);
+  }
+  .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-borders-dividers);
+  }
+  .product-card-content {
+    padding: 1.5rem;
+    flex-grow: 1; /* Allow content to take available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Push button to bottom */
+  }
+  .product-card h3 {
+    font-size: 1.8rem;
+    color: var(--color-primary-brand);
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+  .product-card p {
+    font-size: 1rem;
+    color: var(--color-primary-text);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .product-card .btn {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    margin-top: auto; /* Push to bottom */
+  }
+
+
+  .dashboard {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem; /* Increased gap */
+  }
+
+  .card {
+    background: var(--color-cards-containers);
+    flex: 1 1 calc(25% - 2rem); /* Adjusted for new gap */
+    margin: 0;
+    padding: 2rem; /* More padding */
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(41, 182, 246, 0.6);
+    text-align: center;
+    cursor: default;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-borders-dividers);
+  }
+
+  .card:hover {
+    transform: translateY(-8px) scale(1.03); /* More pronounced hover effect */
+    box-shadow: 0 12px 35px rgba(41, 182, 246, 0.9); /* Stronger shadow on hover */
+  }
+
+  .card h3 {
+    font-family: 'Roboto Mono', monospace; /* Monospaced font for numbers */
+    font-size: 3.5rem; /* Larger numbers */
+    color: var(--color-highlight-accent);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .card p {
+    font-weight: 600;
+    margin-top: 0.8rem;
+    color: var(--color-primary-text);
+    font-size: 1.1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate; /* Use separate to allow border-radius on rows */
+    border-spacing: 0 10px; /* Space between rows */
+    margin-top: 1.8rem;
+    background: var(--color-cards-containers);
+    border-radius: 12px;
+    overflow: hidden; /* Ensure rounded corners are visible */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  }
+
+  thead tr {
+    background: var(--color-highlight-accent);
+    color: var(--color-table-header-text);
+    font-weight: 700;
+    border-radius: 12px 12px 0 0; /* Rounded top corners */
+  }
+
+  th, td {
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    background: var(--color-cards-containers);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    border-bottom: 1px solid var(--color-borders-dividers); /* Separator for rows */
+  }
+
+  tbody tr:last-child {
+    border-bottom: none; /* No border on the last row */
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--color-even-row-bg);
+  }
+
+  tbody tr:hover {
+    background: rgba(41, 182, 246, 0.2);
+    transform: scale(1.005);
+    box-shadow: 0 4px 15px rgba(41, 182, 246, 0.4); /* Soft shadow on hover */
+  }
+
+  /* Style for action buttons to be on the same line */
+  td.actions-column {
+    display: flex;
+    gap: 10px; /* Space between buttons */
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+    align-items: center;
+  }
+
+  img.item-image-table { /* Renamed to avoid conflict with product-card img */
+    width: 80px; /* Slightly larger image */
+    height: 55px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(41, 182, 246,0.8);
+    border: 1px solid rgba(41, 182, 246, 0.4);
+  }
+
+  .btn {
+    background: var(--color-highlight-accent);
+    border: none;
+    color: var(--color-btn-text);
+    font-weight: 700;
+    padding: 0.9rem 2rem; /* Larger buttons */
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 0; /* Removed margin-top to allow same line placement */
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    user-select: none;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+    font-size: 1rem;
+    white-space: nowrap; /* Keep button text on one line */
+  }
+  .btn:hover {
+    background: var(--color-primary-brand);
+    color: var(--color-primary-text);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+  }
+
+  .btn:disabled {
+    background: #546E7A;
+    cursor: not-allowed;
+    color: #B0BEC5;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .remove-inventory-btn {
+    background: var(--color-error);
+    color: var(--color-btn-text);
+  }
+  .remove-inventory-btn:hover {
+    background: #D32F2F;
+  }
+  .complete-incoming-btn, .complete-outgoing-btn {
+    background: var(--color-success);
+    color: var(--color-btn-text);
+  }
+  .complete-incoming-btn:hover, .complete-outgoing-btn:hover {
+    background: #388E3C;
+  }
+
+  form label {
+    display: block;
+    margin: 1rem 0 0.4rem 0; /* More spacing for labels */
+    font-weight: 600;
+    color: var(--color-primary-brand);
+    font-size: 1rem;
+  }
+
+  form input, form select, form textarea { /* Added textarea for address */
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-borders-dividers);
+    outline: none;
+    font-size: 1rem;
+    background-color: var(--color-input-bg);
+    color: var(--color-primary-text);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    resize: vertical; /* Allow vertical resizing for textarea */
+  }
+
+  form input:focus, form select:focus, form textarea:focus {
+    border: 2px solid var(--color-highlight-accent);
+    box-shadow: 0 0 10px rgba(41, 182, 246, 0.8); /* Stronger focus glow */
+  }
+  /* Specific styling for submit buttons within modals and forms */
+  .submit-btn {
+    width: 100%;
+    margin-top: 2.5rem;
+  }
+
+  .message-container {
+    background: var(--color-cards-containers);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--color-primary-text);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: none; /* Hidden by default */
+    border: 1px solid var(--color-borders-dividers);
+  }
+
+  .message-container.success {
+    background: var(--color-success);
+    color: var(--color-btn-text); /* Ensure text is readable on success color */
+    box-shadow: 0 4px 15px rgba(102, 187, 106, 0.5); /* Green shadow */
+  }
+
+  .message-container.error {
+    background: var(--color-error);
+    color: var(--color-btn-text); /* Ensure text is readable on error color */
+    box-shadow: 0 4px 15px rgba(239, 83, 80, 0.5); /* Red shadow */
+  }
+
+  /* Thank you and Contact Page specific styles */
+  #thank-ou-page p, #contact-support-page p {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+  #contact-support-page ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  #contact-support-page ul li {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--color-primary-text);
+  }
+  #contact-support-page ul li strong {
+    color: var(--color-primary-brand);
+  }
+
+  /* Team and Admin Panel Specific Styles */
+  .team-member-grid, .admin-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .team-member-card, .admin-feature-card {
+    background: var(--color-even-row-bg);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid var(--color-borders-dividers);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .team-member-card:hover, .admin-feature-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(41, 182, 246, 0.6);
+  }
+
+  .team-member-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid var(--color-highlight-accent);
+  }
+
+  .team-member-card h3, .admin-feature-card h3 {
+    font-size: 1.8rem;
+    color: var(--color-primary-brand);
+    margin-bottom: 0.5rem;
+  }
+
+  .team-member-card p, .admin-feature-card p {
+    font-size: 1rem;
+    color: var(--color-primary-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .admin-feature-card .btn {
+    margin-top: 1rem;
+    width: auto;
+    display: inline-block;
+  }
+
+
+  @media (max-width: 900px) {
+    header {
+      padding: 1.2rem 1.5rem;
+    }
+    .page-branding-title {
+        font-size: 2.8rem; /* Adjust for smaller screens */
+    }
+    nav {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-top: 0.8rem;
+    }
+    nav a {
+      margin: 0.4rem 0.6rem;
+      font-size: 1rem;
+    }
+    .dashboard {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .card {
+      flex: 1 1 100%;
+      margin: 0;
+      padding: 1.5rem;
+    }
+    main {
+      padding: 0 1.5rem;
+    }
+    section {
+      padding: 1.8rem;
+      border-radius: 15px;
+    }
+    section h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.6rem;
+    }
+    table {
+      border-spacing: 0 8px;
+    }
+    tbody tr {
+      margin-bottom: 1.2rem;
+      padding: 1rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+    tbody td {
+      text-align: right;
+      padding-left: 55%;
+      position: relative;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 1rem;
+      width: 50%;
+      padding-left: 0.5rem;
+      font-weight: 700;
+      color: var(--color-primary-brand);
+      text-align: left;
+    }
+    /* Ensure action buttons wrap correctly on smaller screens */
+    td.actions-column {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px; /* Smaller gap for vertical stack */
+    }
+    .btn {
+      width: auto; /* Allow buttons to size based on content */
+      padding: 0.7rem 1.5rem; /* Smaller padding for mobile buttons */
+      font-size: 0.9rem;
+    }
+    img.item-image-table {
+      width: 80px;
+      height: 55px;
+      margin-bottom: 0.8rem;
+    }
+    #home-page h1 {
+        font-size: 3rem;
+    }
+    #home-page p {
+        font-size: 1.2rem;
+    }
+    .products-grid {
+      grid-template-columns: 1fr; /* Stack products vertically on small screens */
+    }
+    .team-member-grid, .admin-features-grid {
+      grid-template-columns: 1fr; /* Stack cards vertically on small screens */
+    }
+  }
+
+  footer {
+    background: var(--color-header-bg);
+    text-align: center;
+    padding: 1.5rem 0;
+    color: var(--color-primary-brand);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-top: 3.5rem;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.7);
+  }
+
+  .modal-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-modal-overlay-bg);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+    backdrop-filter: blur(8px); /* Stronger blur */
+  }
+
+  .modal {
+    background: var(--color-cards-containers);
+    border-radius: 20px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 550px; /* Slightly wider modal */
+    box-shadow: 0 0 50px rgba(41, 182, 246, 0.8);
+    color: var(--color-primary-text);
+    position: relative;
+    animation: fadeIn 0.4s ease-out; /* Slightly longer animation */
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-30px); } /* More movement */
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal h3 {
+    font-family: 'Open Sans', sans-serif; /* Consistent attractive font */
+    margin-bottom: 1.8rem;
+    color: var(--color-primary-brand);
+    font-size: 2rem;
+    text-align: center;
+    letter-spacing: 1.5px;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 2.2rem; /* Larger close button */
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--color-highlight-accent);
+    border: none;
+    background: transparent;
+    transition: transform 0.3s ease;
+  }
+  .close-btn:hover {
+    transform: rotate(180deg) scale(1.1); /* More dramatic rotation */
+  }
+
+
+  ::-webkit-scrollbar {
+    width: 12px; /* Thicker scrollbar */
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-primary-background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary-brand);
+    border-radius: 6px;
+    border: 3px solid var(--color-primary-background); /* Thicker border */
+  }
+</style>
+</head>
+<body>
+<header id="mainHeader">
+  <h2 class="page-branding-title">GULYAM LOGISTICS</h2>
+  <nav>
+    <a href="#" data-page="home-page">Home</a>
+    <a href="#" data-page="products-page">Products</a>
+    <a href="#" data-page="order-page">Order</a>
+    <a href="#" data-page="track-order-page">Track Order</a>
+    <a href="#" data-page="customer-shipments-page">My Shipments</a>
+    <a href="#" data-page="team-page">Our Team</a>
+    <a href="#" data-page="contact-support-page">Contact Us</a>
+    <a href="#" data-page="admin-login-link">Admin Panel</a> <button id="themeToggleBtn" class="btn" style="background: none; border: 1px solid var(--color-borders-dividers); color: var(--color-primary-text); box-shadow: none; font-size: 0.9em; padding: 0.5rem 1rem; margin-left: 1rem;">Toggle Theme</button>
+  </nav>
+</header>
+<main>
+  <section id="home-page" class="active" aria-label="Welcome to Gulyam Logistics">
+    <h1>Your Trusted Logistics Partner</h1>
+    <p>Efficiently manage your inventory, track shipments, and deliver products with precision. Discover our wide range of items available for order.</p>
+    <button class="btn" data-page="products-page">Explore Our Products</button>
+  </section>
+  <style>
+  /* ... other CSS rules ... */
+  section {
+    /* All sections hidden by default, shown by JS */
+    display: none;
+  }
+  section.active {
+    display: block;
+  }
+  /* ... other CSS rules ... */
+</style>
+</main>
+  <section id="products-page" aria-label="Available Products">
+  <h2>Our Products</h2>
+  <div id="products-container" class="products-grid">
+    <!-- Local hardcoded products will be injected here -->
+  </div>
+</section>
+
+  </section>
+
+  <section id="order-page" aria-label="Place Your Order Form">
+    <h2>Place Your Order</h2>
+    <form id="orderForm">
+      <label for="customerName">Your Full Name:</label>
+      <input type="text" id="customerName" name="customerName" placeholder="e.g., John Doe" required minlength="3" maxlength="50" />
+
+      <label for="customerEmail">Your Email:</label>
+      <input type="email" id="customerEmail" name="customerEmail" placeholder="e.g., john.doe@example.com" required />
+
+      <label for="itemSelect">Select Item:</label>
+      <select id="itemSelect" name="itemSelect" required>
+        <option value="">-- Choose an item --</option>
+        </select>
+
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" name="quantity" min="1" value="1" required />
+
+      <label for="address">Delivery Address:</label>
+      <textarea id="address" name="address" rows="4" placeholder="Your full delivery address" required minlength="10" maxlength="200"></textarea>
+
+      <label for="paymentMethod">Payment Method:</label>
+      <select id="paymentMethod" name="paymentMethod" required>
+        <option value="">-- Select payment method --</option>
+        <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+        <option value="Credit Card">Credit Card</option>
+      </select>
+
+      <div id="bankDetailsSection" style="display: none;">
+          <label for="bankName">Bank Name:</label>
+          <input type="text" id="bankName" name="bankName" placeholder="e.g., ABC Bank" />
+
+          <label for="accountNumber">Account Number:</label>
+          <input type="text" id="accountNumber" name="accountNumber" placeholder="e.g., 1234567890" />
+
+          <label for="routingNumber">Routing Number:</label>
+          <input type="text" id="routingNumber" name="routingNumber" placeholder="e.g., 098765432" />
+      </div>
+      <div id="creditCardDetailsSection" style="display: none;">
+          <label for="cardNumber">Card Number:</label>
+          <input type="text" id="cardNumber" name="cardNumber" placeholder="e.g., 4000 1234 5678 9010" />
+          <label for="expiryDate">Expiry Date (MM/YY):</label>
+          <input type="text" id="expiryDate" name="expiryDate" placeholder="e.g., 12/25" />
+          <label for="cvv">CVV:</label>
+          <input type="text" id="cvv" name="cvv" placeholder="e.g., 123" />
+      </div>
+      <div id="orderCompleteModal" class="modal-bg" aria-labelledby="orderCompleteTitle" aria-modal="true" role="dialog">
+        <div class="modal">
+          <button class="close-btn" aria-label="Close Order Confirmation">&times;</button>
+          <div id="orderCompleteContent" class="order-complete-content">
+            <h3 id="orderCompleteTitle">Order Complete!</h3>
+            <p>Thank you for your order. It has been placed successfully and will be processed shortly.</p>
+            <p>Your Order ID: <strong id="modalOrderId"></strong></p>
+            <p>Order Status: <strong id="modalOrderStatus">Processing</strong></p>
+            <p>Item: <strong id="modalOrderItem"></strong></p>
+            <p>Quantity: <strong id="modalOrderQuantity"></strong></p>
+            <p>Delivery Address: <strong id="modalOrderAddress"></strong></p>
+            <p>Expected Delivery: <strong id="modalDeliveryDate"></strong></p>
+            <p><small id="modalDeliveryDaysText"></small></p>
+            <div class="btn-group">
+              <button class="btn" id="modalContinueShoppingBtn" data-page="products-page">Continue Shopping</button>
+              <button class="btn" id="modalPrintReceiptBtn">Print Receipt (PDF)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn submit-btn">Place Order</button>
+    </form>
+    <div id="messageContainer" class="message-container" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="track-order-page" aria-label="Track Your Shipment">
+    <h2>Track Your Shipment</h2>
+    <form id="trackOrderForm">
+      <label for="trackOrderId">Enter Order ID:</label>
+      <input type="text" id="trackOrderId" name="trackOrderId" required />
+      <button type="submit" class="btn">Track</button>
+    </form>
+    <div id="trackingResult" class="message-container"></div>
+    <div class="btn-group" style="justify-content: center; margin-top: 1.5rem;">
+      <button class="btn" id="downloadTrackedOrderProofBtn" style="display: none;">Download Order Proof (PDF)</button>
+    </div>
+  </section>
+
+  <section id="customer-shipments-page" aria-label="My Shipments">
+    <h2>My Shipments</h2>
+    <form id="customerShipmentsForm">
+      <label for="customerShipmentsEmail">Enter Your Email to View Shipments:</label>
+      <input type="email" id="customerShipmentsEmail" name="customerShipmentsEmail" placeholder="e.g., your.email@example.com" required />
+      <button type="submit" class="btn">View My Shipments</button>
+    </form>
+    <div id="customerShipmentsResult" class="message-container"></div>
+    <table id="customerShipmentsTable" aria-describedby="customerShipmentsDescription" role="grid" style="display: none;">
+      <caption id="customerShipmentsDescription" class="sr-only">Your order history and shipment details</caption>
+      <thead>
+        <tr>
+          <th scope="col">Order ID</th>
+          <th scope="col">Item Name</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Order Date</th>
+          <th scope="col">Delivery Date</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody id="customerShipmentsTableBody">
+      </tbody>
+    </table>
+  </section>
+
+  <section id="team-page" aria-label="Our Team">
+    <h2>Meet Our Team</h2>
+    <div class="team-member-grid">
+      <div class="team-member-card">
+        <img src="https://via.placeholder.com/150/007bff/ffffff?text=JM" alt="Image" />
+        <h3>MUHAMMAD ABDULLAH</h3>
+        <p>Founder & CEO</p>
+        <p>Driving the vision and strategy of GULYAM LOGISTICS.</p>
+      </div>
+      <div class="team-member-card">
+        <img src="https://via.placeholder.com/150/28a745/ffffff?text=AS" alt="Image" />
+        <h3>MARYAM ZUBERI</h3>
+        <p>Head of Operations</p>
+        <p>Ensuring smooth and efficient logistics every day.</p>
+      </div>
+      <div class="team-member-card">
+        <img src="https://via.placeholder.com/150/ffc107/333333?text=LS" alt="Image" />
+        <h3>GULRUKH KASHAF</h3>
+        <p>Customer Support Lead</p>
+        <p>Dedicated to providing the best customer experience.</p>
+      </div>
+    </div>
+  </section>
+        <section id="productsSection">
+            <h2>Our Products</h2>
+            <div id="productsContainer" class="product-grid">
+                </div>
+        </section>
+  
+  <section id="contact-support-page" aria-label="Contact Us">
+    <h2>Contact Us</h2>
+    <p>We are here to help you with any questions or concerns you may have. Feel free to reach out to us through the following channels:</p>
+    <ul>
+      <li><strong>Email:</strong> support@gulyamlogistics.com</li>
+      <li><strong>Phone:</strong> +92 021-3468269</li>
+      <li><strong>Address:</strong> Sir Syed University Karacahi, Pakistan</li>
+    </ul>
+    <p>Our support team is available Monday to Friday, 9:00 AM to 5:00 PM (PKT).</p>
+    <div class="btn-group">
+      <a href="mailto:support@gulyamlogistics.com" class="btn">Send us an Email</a>
+      <a href="tel:+92309854123" class="btn">Call Us Now</a>
+    </div>
+  </section>
+
+  <section id="admin-panel" aria-label="Admin Panel Dashboard">
+    <h2>Admin Panel</h2>
+    <p>Welcome, Admin! Here you can monitor all aspects of the logistics system.</p>
+    <div class="admin-features-grid">
+      <div class="admin-feature-card">
+        <h3>Dashboard</h3>
+        <p>View key logistics metrics and summaries.</p>
+        <button class="btn" data-page="dashboard">Go to Dashboard</button>
+      </div>
+      <div id="adminFeatures" style="display: none;">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, Administrator! Here you can manage advanced settings.</p>
+    <button id="goToAdminPageButton" class="btn btn-secondary">Go to Admin Page</button>
+    <button id="generateCustomerOrderHistory" class="btn btn-info">Generate Customer Order History Report</button>
+    </div>
+      <div class="admin-feature-card">
+        <h3>Inventory</h3>
+        <p>Manage product stock and item details.</p>
+        <button class="btn" data-page="inventory">Manage Inventory</button>
+      </div>
+      <div class="admin-feature-card">
+        <h3>Incoming Shipments</h3>
+        <p>Track and manage incoming goods.</p>
+        <button class="btn" data-page="incoming">View Incoming</button>
+      </div>
+      <div class="admin-feature-card">
+        <h3>Outgoing Deliveries</h3>
+        <p>Monitor and dispatch outgoing orders.</p>
+        <button class="btn" data-page="outgoing">View Outgoing</button>
+      </div>
+      <div class="admin-feature-card">
+        <h3>Customers</h3>
+        <p>Manage customer information and order history.</p>
+        <button class="btn" data-page="customers">View Customers</button>
+      </div>
+      <div class="admin-feature-card">
+        <h3>Reports</h3>
+        <p>Access analytical reports for business insights.</p>
+        <button class="btn" data-page="reports">View Reports</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" aria-label="Dashboard overview">
+    <h2>Dashboard Overview</h2>
+    <div class="dashboard" role="list">
+      <article class="card" role="listitem" aria-label="Total Items in Inventory">
+        <h3 id="total-items">0</h3>
+        <p>Total Items in Inventory</p>
+      </article>
+      <article class="card" role="listitem" aria-label="Pending Incoming Shipments">
+        <h3 id="pending-incoming">0</h3>
+        <p>Pending Incoming Shipments</p>
+      </article>
+      <article class="card" role="listitem" aria-label="Pending Outgoing Deliveries">
+        <h3 id="pending-outgoing">0</h3>
+        <p>Pending Outgoing Deliveries</p>
+      </article>
+      <article class="card" role="listitem" aria-label="Total Customers">
+        <h3 id="total-customers">0</h3>
+        <p>Total Customers</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="inventory" aria-label="Inventory Management">
+    <h2>Inventory Management</h2>
+    <div class="message-container" id="inventoryMessage" style="display: none;"></div>
+    <form id="addInventoryForm">
+      <h3>Add New Item to Inventory</h3>
+      <label for="itemName">Item Name:</label>
+      <input type="text" id="itemName" name="itemName" required />
+      <label for="itemDescription">Description:</label>
+      <textarea id="itemDescription" name="itemDescription" rows="3"></textarea>
+      <label for="itemPrice">Price:</label>
+      <input type="number" id="itemPrice" name="itemPrice" step="0.01" required />
+      <label for="itemStock">Stock Quantity:</label>
+      <input type="number" id="itemStock" name="itemStock" min="0" required />
+      <label for="itemImageUrl">Image URL (Optional):</label>
+      <input type="url" id="itemImageUrl" name="itemImageUrl" placeholder="e.g., http://example.com/image.jpg" />
+      <button type="submit" class="btn submit-btn">Add Item</button>
+    </form>
+    <h3 style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--color-primary-brand);">Current Inventory</h3>
+    <table id="inventoryTable" aria-describedby="inventoryDescription" role="grid">
+      <caption id="inventoryDescription" class="sr-only">Details of all items currently in inventory</caption>
+      <thead>
+        <tr>
+          <th scope="col">Image</th>
+          <th scope="col">Item Name</th>
+          <th scope="col">Description</th>
+          <th scope="col">Price</th>
+          <th scope="col">Stock</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryTableBody">
+      </tbody>
+    </table>
+  </section>
+
+  <section id="incoming" aria-label="Incoming Shipments">
+    <h2>Incoming Shipments</h2>
+    <div class="message-container" id="incomingMessage" style="display: none;"></div>
+    <form id="addIncomingShipmentForm">
+      <h3>Register New Incoming Shipment</h3>
+      <label for="incomingItemName">Item Name:</label>
+      <input type="text" id="incomingItemName" name="incomingItemName" required />
+      <label for="incomingQuantity">Quantity:</label>
+      <input type="number" id="incomingQuantity" name="incomingQuantity" min="1" required />
+      <label for="supplierName">Supplier Name:</label>
+      <input type="text" id="supplierName" name="supplierName" required />
+      <label for="expectedDate">Expected Arrival Date:</label>
+      <input type="date" id="expectedDate" name="expectedDate" required />
+      <button type="submit" class="btn submit-btn">Add Incoming Shipment</button>
+    </form>
+    <h3 style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--color-primary-brand);">Pending Incoming Shipments</h3>
+    <table id="incomingShipmentsTable" aria-describedby="incomingDescription" role="grid">
+      <caption id="incomingDescription" class="sr-only">Details of pending incoming shipments</caption>
+      <thead>
+        <tr>
+          <th scope="col">Shipment ID</th>
+          <th scope="col">Item Name</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Supplier</th>
+          <th scope="col">Expected Date</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="incomingShipmentsTableBody">
+      </tbody>
+    </table>
+  </section>
+
+  <section id="outgoing" aria-label="Outgoing Deliveries">
+    <h2>Outgoing Deliveries</h2>
+    <div class="message-container" id="outgoingMessage" style="display: none;"></div>
+    <form id="addOutgoingDeliveryForm">
+      <h3>Register New Outgoing Delivery</h3>
+      <label for="outgoingItemName">Item Name:</label>
+      <input type="text" id="outgoingItemName" name="outgoingItemName" required />
+      <label for="outgoingQuantity">Quantity:</label>
+      <input type="number" id="outgoingQuantity" name="outgoingQuantity" min="1" required />
+      <label for="customerOutgoingName">Customer Name:</label>
+      <input type="text" id="customerOutgoingName" name="customerOutgoingName" required />
+      <label for="deliveryAddress">Delivery Address:</label>
+      <textarea id="deliveryAddress" name="deliveryAddress" rows="3" required></textarea>
+      <label for="dispatchDate">Dispatch Date:</label>
+      <input type="date" id="dispatchDate" name="dispatchDate" required />
+      <button type="submit" class="btn submit-btn">Add Outgoing Delivery</button>
+    </form>
+    <h3 style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--color-primary-brand);">Pending Outgoing Deliveries</h3>
+    <table id="outgoingDeliveriesTable" aria-describedby="outgoingDescription" role="grid">
+      <caption id="outgoingDescription" class="sr-only">Details of pending outgoing deliveries</caption>
+      <thead>
+        <tr>
+          <th scope="col">Delivery ID</th>
+          <th scope="col">Item Name</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Customer</th>
+          <th scope="col">Address</th>
+          <th scope="col">Dispatch Date</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="outgoingDeliveriesTableBody">
+      </tbody>
+    </table>
+  </section>
+
+  <section id="customers" aria-label="Customer Management">
+    <h2>Customer Management</h2>
+    <div class="message-container" id="customerMessage" style="display: none;"></div>
+    <form id="addCustomerForm">
+      <h3>Add New Customer</h3>
+      <label for="newCustomerName">Customer Name:</label>
+      <input type="text" id="newCustomerName" name="newCustomerName" required />
+      <label for="newCustomerEmail">Email:</label>
+      <input type="email" id="newCustomerEmail" name="newCustomerEmail" required />
+      <label for="newCustomerAddress">Address:</label>
+      <textarea id="newCustomerAddress" name="newCustomerAddress" rows="3"></textarea>
+      <button type="submit" class="btn submit-btn">Add Customer</button>
+    </form>
+    <h3 style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--color-primary-brand);">Our Customers</h3>
+    <table id="customersTable" aria-describedby="customersDescription" role="grid">
+      <caption id="customersDescription" class="sr-only">Details of registered customers</caption>
+      <thead>
+        <tr>
+          <th scope="col">Customer ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Address</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="customersTableBody">
+      </tbody>
+    </table>
+  </section>
+
+  <section id="reports" aria-label="Reports Generation">
+    <h2>Reports Generation</h2>
+    <p style="text-align: center; margin-bottom: 2rem;">Generate various logistical reports below:</p>
+    <div class="btn-group">
+        <button id="generateInventoryReport" class="btn">Generate Inventory Report (PDF)</button>
+        <button id="generateShipmentsReport" class="btn">Generate Shipments Report (PDF)</button>
+        <button id="generateCustomerOrderHistory" class="btn">Generate Customer Order History (PDF)</button>
+    </div>
+    <div id="reportsMessage" class="message-container" role="status" aria-live="polite" style="display: none;"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2025 GULYAM LOGISTICS. All rights reserved.</p>
+</footer>
+
+<div id="adminLoginModal" class="modal-bg" aria-labelledby="adminLoginTitle" aria-modal="true" role="dialog">
+  <div class="modal">
+    <button class="close-btn" aria-label="Close Login Modal">&times;</button>
+    <h3 id="adminLoginTitle">Admin Login</h3>
+    <form id="loginForm">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required />
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required />
+      <button type="submit" class="btn submit-btn">Login</button>
+    </form>
+    <div id="loginMessage" class="message-container" style="display: none;"></div>
+  </div>
+</div>
+
+<script>
+    // Utility function to show messages
+    function showMessage(containerId, message, type) {
+        const container = document.getElementById(containerId);
+        container.textContent = message;
+        container.className = `message-container ${type}`;
+        container.style.display = 'block';
+        setTimeout(() => {
+            container.style.display = 'none';
+        }, 5000); // Message disappears after 5 seconds
+    }
+
+    // Theme Toggle Functionality
+    document.getElementById('themeToggleBtn').addEventListener('click', function() {
+        document.body.classList.toggle('light-mode');
+        // Save user's theme preference
+        if (document.body.classList.contains('light-mode')) {
+            localStorage.setItem('theme', 'light');
+        } else {
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+
+    // Apply saved theme on load
+    document.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+    });
+
+    // Header scroll hide/show
+    let lastScrollTop = 0;
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        if (scrollTop > lastScrollTop) {
+            // Scrolling down
+            mainHeader.classList.add('header-hidden');
+        } else {
+            // Scrolling up
+            mainHeader.classList.remove('header-hidden');
+        }
+        lastScrollTop = scrollTop;
+    });
+
+    // Page Navigation
+    document.querySelectorAll('nav a, .btn[data-page]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetPageId = this.dataset.page;
+
+            if (targetPageId === 'admin-login-link') {
+                document.getElementById('adminLoginModal').style.display = 'flex';
+                return;
+            }
+
+            // Hide all sections
+            document.querySelectorAll('main section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the target section
+            const targetSection = document.getElementById(targetPageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                if (targetPageId === 'products-page') {
+                    fetchProducts(); // Load products when navigating to the products page
+                }
+                if (targetPageId === 'order-page') {
+                    fetchItemsForOrderForm(); // Load items for the order form
+                }
+                if (targetPageId === 'dashboard') {
+                    fetchDashboardData();
+                }
+                if (targetPageId === 'inventory') {
+                    fetchInventory();
+                }
+                if (targetPageId === 'incoming') {
+                    fetchIncomingShipments();
+                }
+                if (targetPageId === 'outgoing') {
+                    fetchOutgoingDeliveries();
+                }
+                if (targetPageId === 'customers') {
+                    fetchCustomers();
+                }
+            }
+        });
+    });
+
+    // Modal Close Buttons
+    document.querySelectorAll('.modal-bg .close-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            this.closest('.modal-bg').style.display = 'none';
+        });
+    });
+
+    // Admin Login Functionality
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const loginMessageContainer = document.getElementById('loginMessage');
+
+        try {
+            const response = await fetch('http://localhost:5000/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                showMessage('loginMessage', data.message, 'success');
+                // Store token and redirect/show admin panel
+                localStorage.setItem('adminToken', data.access_token);
+                document.getElementById('adminLoginModal').style.display = 'none';
+                document.querySelectorAll('main section').forEach(section => section.classList.remove('active'));
+                document.getElementById('admin-panel').classList.add('active'); // Show admin panel
+            } else {
+                showMessage('loginMessage', data.error || 'Login failed', 'error');
+            }
+        } catch (error) {
+            console.error('Error during login:', error);
+            showMessage('loginMessage', 'Network error during login.', 'error');
+        }
+    });
+
+    // Fetch and display products on the Products page
+    async function fetchProducts() {
+        const productsGrid = document.getElementById('productsGrid');
+        const noProductsMessage = document.getElementById('noProductsMessage');
+        productsGrid.innerHTML = ''; // Clear previous products
+        noProductsMessage.style.display = 'none';
+
+        // Hardcoded "fake" product data
+        const products = [
+            {
+                id: 'prod001',
+                name: 'Standard Cargo Box',
+                description: 'Durable, weather-resistant cargo box suitable for general goods transportation.',
+                price: 150.00,
+                stock: 100,
+                image_url: 'https://via.placeholder.com/200x200/007bff/ffffff?text=Cargo+Box'
+            },
+            {
+                id: 'prod002',
+                name: 'Temperature-Controlled Container',
+                description: 'Advanced container for sensitive goods requiring precise temperature regulation.',
+                price: 500.00,
+                stock: 20,
+                image_url: 'https://via.placeholder.com/200x200/28a745/ffffff?text=Temp+Container'
+            },
+            {
+                id: 'prod003',
+                name: 'Pallet Jack',
+                description: 'Heavy-duty pallet jack for easy loading and unloading of goods.',
+                price: 250.00,
+                stock: 50,
+                image_url: 'https://via.placeholder.com/200x200/ffc107/333333?text=Pallet+Jack'
+            },
+            {
+                id: 'prod004',
+                name: 'Industrial Pallet',
+                description: 'Robust wooden pallet for warehouse storage and shipping.',
+                price: 25.00,
+                stock: 500,
+                image_url: 'https://via.placeholder.com/200x200/dc3545/ffffff?text=Industrial+Pallet'
+            },
+            {
+                id: 'prod005',
+                name: 'Security Seal Pack',
+                description: 'Tamper-evident security seals for cargo and containers (pack of 100).',
+                price: 75.00,
+                stock: 300,
+                image_url: 'https://via.placeholder.com/200x200/6f42c1/ffffff?text=Security+Seals'
+            }
+        ];
+
+        if (products.length === 0) {
+            noProductsMessage.style.display = 'block';
+            return;
+        }
+
+        products.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.innerHTML = `
+                <img src="${product.image_url || 'https://via.placeholder.com/200x200?text=No+Image'}" alt="${product.name}" onerror="this.onerror=null;this.src='https://via.placeholder.com/200x200?text=No+Image';"/>
+                <div class="product-card-content">
+                    <h3>${product.name}</h3>
+                    <p>${product.description}</p>
+                    <p><strong>Price: $${product.price.toFixed(2)}</strong></p>
+                    <p>Stock: ${product.stock}</p>
+                    <button class="btn" onclick="orderProduct('${product.id}', '${product.name}')">Order Now</button>
+                </div>
+            `;
+            productsGrid.appendChild(productCard);
+        });
+    }
+
+    // Function to handle ordering a product from the products page
+    function orderProduct(productId, productName) {
+        // Navigate to order page
+        document.querySelectorAll('main section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById('order-page').classList.add('active');
+
+        // Pre-fill the item select with the selected product
+        const itemSelect = document.getElementById('itemSelect');
+        // Clear existing options first (except the default "-- Choose an item --")
+        itemSelect.innerHTML = '<option value="">-- Choose an item --</option>';
+        const option = document.createElement('option');
+        option.value = productId;
+        option.textContent = productName;
+        option.selected = true; // Select the current product
+        itemSelect.appendChild(option);
+
+        // Fetch all items for the order form (if not already fetched or if we want to ensure up-to-date list)
+        fetchItemsForOrderForm(productId);
+    }
+
+    // Fetch items for the Order Form dropdown
+    async function fetchItemsForOrderForm(selectedProductId = null) {
+        const itemSelect = document.getElementById('itemSelect');
+        // If an item is pre-selected, clear other options and add it temporarily
+        if (selectedProductId) {
+             itemSelect.innerHTML = '<option value="">-- Choose an item --</option>'; // Keep default
+        } else {
+             itemSelect.innerHTML = '<option value="">-- Choose an item --</option>'; // Clear existing if no pre-selection
+        }
+
+
+        // Hardcoded product data for order form
+        const products = [
+            {
+                id: 'prod001',
+                name: 'Standard Cargo Box',
+                description: 'Durable, weather-resistant cargo box suitable for general goods transportation.',
+                price: 150.00,
+                stock: 100,
+                image_url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBhejAs6SlvGGFPRNAUP7zHYXDLxJC_HqvMg&s'
+            },
+            {
+                id: 'prod002',
+                name: 'Temperature-Controlled Container',
+                description: 'Advanced container for sensitive goods requiring precise temperature regulation.',
+                price: 500.00,
+                stock: 20,
+                image_url: 'https://via.placeholder.com/200x200/28a745/ffffff?text=Temp+Container'
+            },
+            {
+                id: 'prod003',
+                name: 'Pallet Jack',
+                description: 'Heavy-duty pallet jack for easy loading and unloading of goods.',
+                price: 250.00,
+                stock: 50,
+                image_url: 'https://via.placeholder.com/200x200/ffc107/333333?text=Pallet+Jack'
+            },
+            {
+                id: 'prod004',
+                name: 'Industrial Pallet',
+                description: 'Robust wooden pallet for warehouse storage and shipping.',
+                price: 25.00,
+                stock: 500,
+                image_url: 'https://via.placeholder.com/200x200/dc3545/ffffff?text=Industrial+Pallet'
+            },
+            {
+                id: 'prod005',
+                name: 'Security Seal Pack',
+                description: 'Tamper-evident security seals for cargo and containers (pack of 100).',
+                price: 75.00,
+                stock: 300,
+                image_url: 'https://via.placeholder.com/200x200/6f42c1/ffffff?text=Security+Seals'
+            }
+        ];
+
+
+        products.forEach(product => {
+            // Check if the option for this product already exists or if it's the pre-selected one
+            if (!selectedProductId || product.id !== selectedProductId) {
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = product.name;
+                itemSelect.appendChild(option);
+            }
+        });
+        // Re-select the pre-selected product if it was passed
+        if (selectedProductId) {
+            itemSelect.value = selectedProductId;
+        }
+    }
+
+
+    // Order Form Payment Method Logic
+    document.getElementById('paymentMethod').addEventListener('change', function() {
+        const bankDetailsSection = document.getElementById('bankDetailsSection');
+        const creditCardDetailsSection = document.getElementById('creditCardDetailsSection');
+
+        bankDetailsSection.style.display = 'none';
+        creditCardDetailsSection.style.display = 'none';
+
+        if (this.value === 'Bank Transfer') {
+            bankDetailsSection.style.display = 'block';
+        } else if (this.value === 'Credit Card') {
+            creditCardDetailsSection.style.display = 'block';
+        }
+    });
+
+    // Order Form Submission
+    form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    try {
+        const productId = document.getElementById('itemSelect').value;
+        const quantity = parseInt(document.getElementById('quantityInput').value);
+
+        const response = await fetch('http://localhost:5000/orders', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                items: [
+                    {
+                        product_id: productId,
+                        quantity: quantity
+                    }
+                ]
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            // Populate modal with order details
+            document.getElementById('modalOrderId').textContent = result.order.order_id;
+            document.getElementById('modalOrderStatus').textContent = result.order.status;
+            document.getElementById('modalOrderItem').textContent = result.order.item_name;
+            document.getElementById('modalOrderQuantity').textContent = result.order.quantity;
+            document.getElementById('modalOrderAddress').textContent = result.order.delivery_address;
+            document.getElementById('modalDeliveryDate').textContent = result.order.expected_delivery_date;
+            document.getElementById('modalDeliveryDaysText').textContent = result.order.delivery_message;
+
+            // Show the modal
+            document.getElementById('orderCompleteModal').style.display = 'flex';
+
+            // Hide payment sections
+            document.getElementById('bankDetailsSection').style.display = 'none';
+            document.getElementById('creditCardDetailsSection').style.display = 'none';
+
+            this.reset(); // Reset the form
+        } else {
+            showMessage('messageContainer', result.error || 'Order placement failed.', 'error');
+        }
+    } catch (error) {
+        console.error('Error placing order:', error);
+        showMessage('messageContainer', 'Network error during order placement.', 'error');
+    }
+});
+
+
+    // Continue Shopping button in Order Complete Modal
+    document.getElementById('modalContinueShoppingBtn').addEventListener('click', function() {
+        document.getElementById('orderCompleteModal').style.display = 'none';
+        // Navigate to products page
+        document.querySelectorAll('main section').forEach(section => section.classList.remove('active'));
+        document.getElementById('products-page').classList.add('active');
+        fetchProducts(); // Refresh products
+    });
+
+    // Print Receipt button in Order Complete Modal
+    document.getElementById('modalPrintReceiptBtn').addEventListener('click', async function() {
+        const orderId = document.getElementById('modalOrderId').textContent;
+        try {
+            const response = await fetch(`http://localhost:5000/reports/order_proof/${orderId}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/pdf'
+                },
+            });
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `order_proof_${orderId}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+                showMessage('messageContainer', 'Order proof generated successfully!', 'success');
+            } else {
+                const errorData = await response.json();
+                showMessage('messageContainer', errorData.error || 'Failed to generate order proof.', 'error');
+            }
+        } catch (error) {
+            console.error('Error generating order proof:', error);
+            showMessage('messageContainer', 'Network error during order proof generation.', 'error');
+        }
+    });
+
+    // Track Order Functionality
+    document.getElementById('trackOrderForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const orderId = document.getElementById('trackOrderId').value;
+        const trackingResultContainer = document.getElementById('trackingResult');
+        const downloadProofBtn = document.getElementById('downloadTrackedOrderProofBtn');
+        downloadProofBtn.style.display = 'none'; // Hide button by default
+
+        try {
+            const response = await fetch(`http://localhost:5000/track/${orderId}`);
+            const result = await response.json();
+
+            if (response.ok) {
+                trackingResultContainer.innerHTML = `
+                    <p><strong>Order ID:</strong> ${result.order.order_id}</p>
+                    <p><strong>Item:</strong> ${result.order.item_name}</p>
+                    <p><strong>Quantity:</strong> ${result.order.quantity}</p>
+                    <p><strong>Status:</strong> ${result.order.status}</p>
+                    <p><strong>Ordered On:</strong> ${result.order.order_date}</p>
+                    <p><strong>Expected Delivery:</strong> ${result.order.expected_delivery_date}</p>
+                    <p>${result.order.delivery_message}</p>
+                `;
+                trackingResultContainer.className = 'message-container success';
+                trackingResultContainer.style.display = 'block';
+                downloadProofBtn.style.display = 'inline-block'; // Show download button
+                downloadProofBtn.onclick = () => downloadOrderProof(orderId);
+
+            } else {
+                trackingResultContainer.textContent = result.error || 'Order not found.';
+                trackingResultContainer.className = 'message-container error';
+                trackingResultContainer.style.display = 'block';
+            }
+            setTimeout(() => {
+                trackingResultContainer.style.display = 'none';
+            }, 10000); // Message disappears after 10 seconds
+        } catch (error) {
+            console.error('Error tracking order:', error);
+            showMessage('trackingResult', 'Network error during order tracking.', 'error');
+        }
+    });
+
+    async function downloadOrderProof(orderId) {
+        try {
+            const response = await fetch(`http://localhost:5000/reports/order_proof/${orderId}`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/pdf' },
+            });
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `order_proof_${orderId}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+                showMessage('trackingResult', 'Order proof downloaded successfully!', 'success');
+            } else {
+                const errorData = await response.json();
+                showMessage('trackingResult', errorData.error || 'Failed to download order proof.', 'error');
+            }
+        } catch (error) {
+            console.error('Error downloading order proof:', error);
+            showMessage('trackingResult', 'Network error during order proof download.', 'error');
+        }
+    }
+
+function updateLoginUI(username = null, role = null) {
+        const loginSection = document.getElementById('loginSection');
+        const loggedInSection = document.getElementById('loggedInSection');
+        const usernameDisplay = document.getElementById('loggedInUsername');
+        const adminFeatures = document.getElementById('adminFeatures'); // New ID for admin-specific elements
+
+        if (username && role) {
+            loginSection.style.display = 'none';
+            loggedInSection.style.display = 'block';
+            usernameDisplay.textContent = username;
+            
+            // Show/hide admin features based on role
+            if (role === 'admin') {
+                adminFeatures.style.display = 'block';
+            } else {
+                adminFeatures.style.display = 'none';
+            }
+
+            // Store role in sessionStorage
+            sessionStorage.setItem('userRole', role);
+            sessionStorage.setItem('username', username);
+
+        } else {
+            loginSection.style.display = 'block';
+            loggedInSection.style.display = 'none';
+            adminFeatures.style.display = 'none'; // Hide admin features if not logged in
+            sessionStorage.removeItem('userRole');
+            sessionStorage.removeItem('username');
+        }
+    }
+
+    // Modify the login form submission
+    document.getElementById('loginForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            const response = await fetch('http://localhost:5000/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                showMessage('messageContainer', data.message, 'success');
+                // Pass the role to updateLoginUI
+                updateLoginUI(data.username, data.role); // Pass role here
+                // Hide login form and show content based on user
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('contentContainer').style.display = 'block';
+                // Reload data relevant to the logged-in user if necessary
+                // e.g., fetchOrdersForUser();
+            } else {
+                const errorData = await response.json();
+                showMessage('messageContainer', errorData.error || 'Login failed.', 'error');
+            }
+        } catch (error) {
+            console.error('Error during login:', error);
+            showMessage('messageContainer', 'Network error during login.', 'error');
+        }
+    });
+
+    // Logout button event listener
+    document.getElementById('logoutButton').addEventListener('click', async function() {
+        try {
+            const response = await fetch('http://localhost:5000/logout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            if (response.ok) {
+                showMessage('messageContainer', 'Logged out successfully.', 'success');
+                updateLoginUI(); // Reset UI
+                // Show login form and hide content
+                document.getElementById('loginContainer').style.display = 'block';
+                document.getElementById('contentContainer').style.display = 'none';
+            } else {
+                const errorData = await response.json();
+                showMessage('messageContainer', errorData.error || 'Logout failed.', 'error');
+            }
+        } catch (error) {
+            console.error('Error during logout:', error);
+            showMessage('messageContainer', 'Network error during logout.', 'error');
+        }
+    });
+
+    // Check login status on page load (important for session persistence)
+    document.addEventListener('DOMContentLoaded', async () => {
+        // ... your existing code ...
+        loadProductsLocally(); // Ensure this is called to populate products
+
+        try {
+            const response = await fetch('http://localhost:5000/current_user');
+            if (response.ok) {
+                const data = await response.json();
+                updateLoginUI(data.username, data.role); // Update UI with current user's role
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('contentContainer').style.display = 'block';
+            } else {
+                updateLoginUI(); // Not logged in, show login form
+                document.getElementById('loginContainer').style.display = 'block';
+                document.getElementById('contentContainer').style.display = 'none';
+            }
+        } catch (error) {
+            console.error('Error checking current user:', error);
+            showMessage('messageContainer', 'Could not verify login status.', 'error');
+            updateLoginUI();
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('contentContainer').style.display = 'none';
+        }
+    });
+
+    document.getElementById('goToAdminPageButton').addEventListener('click', async function() {
+    try {
+        const response = await fetch('http://localhost:5000/protected_admin_route');
+        if (response.ok) {
+            const data = await response.json();
+            showMessage('messageContainer', data.message, 'success');
+            // You might redirect to a different page or load admin-specific content here
+        } else {
+            const errorData = await response.json();
+            showMessage('messageContainer', errorData.error || 'Access Denied.', 'error');
+        }
+    } catch (error) {
+        console.error('Error accessing admin page:', error);
+        showMessage('messageContainer', 'Network error accessing admin page.', 'error');
+    }
+});
+
+    // Customer Shipments Functionality
+    document.getElementById('customerShipmentsForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const customerEmail = document.getElementById('customerShipmentsEmail').value;
+        const shipmentsResultContainer = document.getElementById('customerShipmentsResult');
+        const shipmentsTable = document.getElementById('customerShipmentsTable');
+        const shipmentsTableBody = document.getElementById('customerShipmentsTableBody');
+
+        shipmentsTableBody.innerHTML = ''; // Clear previous results
+        shipmentsTable.style.display = 'none'; // Hide table by default
+        shipmentsResultContainer.style.display = 'none'; // Hide message by default
+
+        try {
+            const response = await fetch(`http://localhost:5000/customer_shipments/${customerEmail}`);
+            const result = await response.json();
+
+            if (response.ok) {
+                if (result.shipments && result.shipments.length > 0) {
+                    result.shipments.forEach(shipment => {
+                        const row = shipmentsTableBody.insertRow();
+                        row.innerHTML = `
+                            <td data-label="Order ID">${shipment.order_id}</td>
+                            <td data-label="Item Name">${shipment.item_name}</td>
+                            <td data-label="Quantity">${shipment.quantity}</td>
+                            <td data-label="Order Date">${shipment.order_date}</td>
+                            <td data-label="Delivery Date">${shipment.expected_delivery_date}</td>
+                            <td data-label="Status">${shipment.status}</td>
+                        `;
+                    });
+                    shipmentsTable.style.display = 'table';
+                    showMessage('customerShipmentsResult', 'Shipments retrieved successfully!', 'success');
+                } else {
+                    showMessage('customerShipmentsResult', 'No shipments found for this email.', 'warning');
+                }
+            } else {
+                showMessage('customerShipmentsResult', result.error || 'Failed to retrieve shipments.', 'error');
+            }
+        } catch (error) {
+            console.error('Error fetching customer shipments:', error);
+            showMessage('customerShipmentsResult', 'Network error while fetching shipments.', 'error');
+        }
+    });
+
+    // Dashboard Data Fetching (Admin Panel)
+    async function fetchDashboardData() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('adminMessage', 'Admin not authenticated.', 'error'); // Assuming an adminMessage container exists
+            return;
+        }
+        try {
+            const response = await fetch('http://localhost:5000/dashboard_metrics', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const data = await response.json();
+            if (response.ok) {
+                document.getElementById('total-items').textContent = data.total_items;
+                document.getElementById('pending-incoming').textContent = data.pending_incoming_shipments;
+                document.getElementById('pending-outgoing').textContent = data.pending_outgoing_deliveries;
+                document.getElementById('total-customers').textContent = data.total_customers;
+            } else {
+                showMessage('reportsMessage', data.error || 'Failed to fetch dashboard data.', 'error');
+            }
+        } catch (error) {
+            console.error('Error fetching dashboard data:', error);
+            showMessage('reportsMessage', 'Network error fetching dashboard data.', 'error');
+        }
+    }
+
+    // Inventory Management (Admin Panel)
+    async function fetchInventory() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('inventoryMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+        const inventoryTableBody = document.getElementById('inventoryTableBody');
+        inventoryTableBody.innerHTML = ''; // Clear existing rows
+
+        try {
+            const response = await fetch('http://localhost:5000/inventory', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const items = await response.json();
+
+            if (response.ok) {
+                if (items.length === 0) {
+                    inventoryTableBody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No items in inventory.</td></tr>`;
+                    return;
+                }
+                items.forEach(item => {
+                    const row = inventoryTableBody.insertRow();
+                    row.innerHTML = `
+                        <td data-label="Image"><img src="${item.image_url || 'https://via.placeholder.com/80x55?text=No+Image'}" alt="${item.name}" class="item-image-table" onerror="this.onerror=null;this.src='https://via.placeholder.com/80x55?text=No+Image';"></td>
+                        <td data-label="Item Name">${item.name}</td>
+                        <td data-label="Description">${item.description}</td>
+                        <td data-label="Price">$${item.price.toFixed(2)}</td>
+                        <td data-label="Stock">${item.stock}</td>
+                        <td class="actions-column" data-label="Actions">
+                            <button class="btn remove-inventory-btn" onclick="removeItem('${item.id}')">Remove</button>
+                            <button class="btn" onclick="openEditInventoryModal('${item.id}', '${item.name}', '${item.description}', ${item.price}, ${item.stock}, '${item.image_url}')">Edit</button>
+                        </td>
+                    `;
+                });
+            } else {
+                showMessage('inventoryMessage', items.error || 'Failed to fetch inventory.', 'error');
+            }
+        } catch (error) {
+            console.error('Error fetching inventory:', error);
+            showMessage('inventoryMessage', 'Network error fetching inventory.', 'error');
+        }
+    }
+
+    // Add Inventory Item (Admin Panel)
+    document.getElementById('addInventoryForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('inventoryMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        const formData = new FormData(this);
+        const itemData = {
+            name: formData.get('itemName'),
+            description: formData.get('itemDescription'),
+            price: parseFloat(formData.get('itemPrice')),
+            stock: parseInt(formData.get('itemStock')),
+            image_url: formData.get('itemImageUrl')
+        };
+
+        try {
+            const response = await fetch('http://localhost:5000/inventory', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(itemData)
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('inventoryMessage', result.message, 'success');
+                this.reset();
+                fetchInventory(); // Refresh list
+            } else {
+                showMessage('inventoryMessage', result.error || 'Failed to add item.', 'error');
+            }
+        } catch (error) {
+            console.error('Error adding item:', error);
+            showMessage('inventoryMessage', 'Network error adding item.', 'error');
+        }
+    });
+
+    // Remove Inventory Item (Admin Panel)
+    async function removeItem(itemId) {
+        if (!confirm('Are you sure you want to remove this item?')) return;
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('inventoryMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:5000/inventory/${itemId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('inventoryMessage', result.message, 'success');
+                fetchInventory(); // Refresh list
+            } else {
+                showMessage('inventoryMessage', result.error || 'Failed to remove item.', 'error');
+            }
+        } catch (error) {
+            console.error('Error removing item:', error);
+            showMessage('inventoryMessage', 'Network error removing item.', 'error');
+        }
+    }
+
+    // Edit Inventory Modals (Placeholders - you'd implement the modal and update logic)
+    function openEditInventoryModal(id, name, description, price, stock, imageUrl) {
+        alert(`Editing item: ${name}\n\nThis would open a modal for editing item ID: ${id}`);
+        // In a real application, you'd populate a modal form and handle the PUT request
+    }
+
+    // Incoming Shipments (Admin Panel)
+    async function fetchIncomingShipments() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('incomingMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+        const incomingShipmentsTableBody = document.getElementById('incomingShipmentsTableBody');
+        incomingShipmentsTableBody.innerHTML = '';
+
+        try {
+            const response = await fetch('http://localhost:5000/incoming_shipments', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const shipments = await response.json();
+
+            if (response.ok) {
+                if (shipments.length === 0) {
+                    incomingShipmentsTableBody.innerHTML = `<tr><td colspan="7" style="text-align: center;">No incoming shipments.</td></tr>`;
+                    return;
+                }
+                shipments.forEach(shipment => {
+                    const row = incomingShipmentsTableBody.insertRow();
+                    row.innerHTML = `
+                        <td data-label="Shipment ID">${shipment.shipment_id}</td>
+                        <td data-label="Item Name">${shipment.item_name}</td>
+                        <td data-label="Quantity">${shipment.quantity}</td>
+                        <td data-label="Supplier">${shipment.supplier_name}</td>
+                        <td data-label="Expected Date">${shipment.expected_arrival_date}</td>
+                        <td data-label="Status">${shipment.status}</td>
+                        <td class="actions-column" data-label="Actions">
+                            <button class="btn complete-incoming-btn" onclick="completeIncomingShipment('${shipment.shipment_id}')" ${shipment.status === 'Completed' ? 'disabled' : ''}>Complete</button>
+                        </td>
+                    `;
+                });
+            } else {
+                showMessage('incomingMessage', shipments.error || 'Failed to fetch incoming shipments.', 'error');
+            }
+        } catch (error) {
+            console.error('Error fetching incoming shipments:', error);
+            showMessage('incomingMessage', 'Network error fetching incoming shipments.', 'error');
+        }
+    }
+
+    document.getElementById('addIncomingShipmentForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('incomingMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        const formData = new FormData(this);
+        const shipmentData = {
+            item_name: formData.get('incomingItemName'),
+            quantity: parseInt(formData.get('incomingQuantity')),
+            supplier_name: formData.get('supplierName'),
+            expected_arrival_date: formData.get('expectedDate')
+        };
+
+        try {
+            const response = await fetch('http://localhost:5000/incoming_shipments', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(shipmentData)
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('incomingMessage', result.message, 'success');
+                this.reset();
+                fetchIncomingShipments();
+            } else {
+                showMessage('incomingMessage', result.error || 'Failed to add incoming shipment.', 'error');
+            }
+        } catch (error) {
+            console.error('Error adding incoming shipment:', error);
+            showMessage('incomingMessage', 'Network error adding incoming shipment.', 'error');
+        }
+    });
+
+    async function completeIncomingShipment(shipmentId) {
+        if (!confirm('Mark this incoming shipment as completed? This will add stock to inventory.')) return;
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('incomingMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:5000/incoming_shipments/${shipmentId}/complete`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('incomingMessage', result.message, 'success');
+                fetchIncomingShipments();
+                fetchInventory(); // Refresh inventory as stock might have increased
+            } else {
+                showMessage('incomingMessage', result.error || 'Failed to complete shipment.', 'error');
+            }
+        } catch (error) {
+            console.error('Error completing incoming shipment:', error);
+            showMessage('incomingMessage', 'Network error completing incoming shipment.', 'error');
+        }
+    }
+
+    // Outgoing Deliveries (Admin Panel)
+    async function fetchOutgoingDeliveries() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('outgoingMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+        const outgoingDeliveriesTableBody = document.getElementById('outgoingDeliveriesTableBody');
+        outgoingDeliveriesTableBody.innerHTML = '';
+
+        try {
+            const response = await fetch('http://localhost:5000/outgoing_deliveries', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const deliveries = await response.json();
+
+            if (response.ok) {
+                if (deliveries.length === 0) {
+                    outgoingDeliveriesTableBody.innerHTML = `<tr><td colspan="8" style="text-align: center;">No outgoing deliveries.</td></tr>`;
+                    return;
+                }
+                deliveries.forEach(delivery => {
+                    const row = outgoingDeliveriesTableBody.insertRow();
+                    row.innerHTML = `
+                        <td data-label="Delivery ID">${delivery.delivery_id}</td>
+                        <td data-label="Item Name">${delivery.item_name}</td>
+                        <td data-label="Quantity">${delivery.quantity}</td>
+                        <td data-label="Customer">${delivery.customer_name}</td>
+                        <td data-label="Address">${delivery.delivery_address}</td>
+                        <td data-label="Dispatch Date">${delivery.dispatch_date}</td>
+                        <td data-label="Status">${delivery.status}</td>
+                        <td class="actions-column" data-label="Actions">
+                            <button class="btn complete-outgoing-btn" onclick="completeOutgoingDelivery('${delivery.delivery_id}')" ${delivery.status === 'Completed' ? 'disabled' : ''}>Complete</button>
+                        </td>
+                    `;
+                });
+            } else {
+                showMessage('outgoingMessage', deliveries.error || 'Failed to fetch outgoing deliveries.', 'error');
+            }
+        } catch (error) {
+            console.error('Error fetching outgoing deliveries:', error);
+            showMessage('outgoingMessage', 'Network error fetching outgoing deliveries.', 'error');
+        }
+    }
+
+    document.getElementById('addOutgoingDeliveryForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('outgoingMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        const formData = new FormData(this);
+        const deliveryData = {
+            item_name: formData.get('outgoingItemName'),
+            quantity: parseInt(formData.get('outgoingQuantity')),
+            customer_name: formData.get('customerOutgoingName'),
+            delivery_address: formData.get('deliveryAddress'),
+            dispatch_date: formData.get('dispatchDate')
+        };
+
+        try {
+            const response = await fetch('http://localhost:5000/outgoing_deliveries', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(deliveryData)
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('outgoingMessage', result.message, 'success');
+                this.reset();
+                fetchOutgoingDeliveries();
+            } else {
+                showMessage('outgoingMessage', result.error || 'Failed to add outgoing delivery.', 'error');
+            }
+        } catch (error) {
+            console.error('Error adding outgoing delivery:', error);
+            showMessage('outgoingMessage', 'Network error adding outgoing delivery.', 'error');
+        }
+    });
+
+    async function completeOutgoingDelivery(deliveryId) {
+        if (!confirm('Mark this outgoing delivery as completed?')) return;
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('outgoingMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:5000/outgoing_deliveries/${deliveryId}/complete`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('outgoingMessage', result.message, 'success');
+                fetchOutgoingDeliveries();
+            } else {
+                showMessage('outgoingMessage', result.error || 'Failed to complete delivery.', 'error');
+            }
+        } catch (error) {
+            console.error('Error completing outgoing delivery:', error);
+            showMessage('outgoingMessage', 'Network error completing outgoing delivery.', 'error');
+        }
+    }
+
+    // Customer Management (Admin Panel)
+    async function fetchCustomers() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('customerMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+        const customersTableBody = document.getElementById('customersTableBody');
+        customersTableBody.innerHTML = '';
+
+        try {
+            const response = await fetch('http://localhost:5000/customers', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const customers = await response.json();
+
+            if (response.ok) {
+                if (customers.length === 0) {
+                    customersTableBody.innerHTML = `<tr><td colspan="5" style="text-align: center;">No customers registered.</td></tr>`;
+                    return;
+                }
+                customers.forEach(customer => {
+                    const row = customersTableBody.insertRow();
+                    row.innerHTML = `
+                        <td data-label="Customer ID">${customer.customer_id}</td>
+                        <td data-label="Name">${customer.name}</td>
+                        <td data-label="Email">${customer.email}</td>
+                        <td data-label="Address">${customer.address || 'N/A'}</td>
+                        <td class="actions-column" data-label="Actions">
+                            <button class="btn remove-inventory-btn" onclick="removeCustomer('${customer.customer_id}')">Remove</button>
+                        </td>
+                    `;
+                });
+            } else {
+                showMessage('customerMessage', customers.error || 'Failed to fetch customers.', 'error');
+            }
+        } catch (error) {
+            console.error('Error fetching customers:', error);
+            showMessage('customerMessage', 'Network error fetching customers.', 'error');
+        }
+    }
+
+    document.getElementById('addCustomerForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('customerMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        const formData = new FormData(this);
+        const customerData = {
+            name: formData.get('newCustomerName'),
+            email: formData.get('newCustomerEmail'),
+            address: formData.get('newCustomerAddress')
+        };
+
+        try {
+            const response = await fetch('http://localhost:5000/customers', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(customerData)
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('customerMessage', result.message, 'success');
+                this.reset();
+                fetchCustomers();
+            } else {
+                showMessage('customerMessage', result.error || 'Failed to add customer.', 'error');
+            }
+        } catch (error) {
+            console.error('Error adding customer:', error);
+            showMessage('customerMessage', 'Network error adding customer.', 'error');
+        }
+    });
+
+    async function removeCustomer(customerId) {
+        if (!confirm('Are you sure you want to remove this customer? This will also remove their orders.')) return;
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('customerMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://localhost:5000/customers/${customerId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage('customerMessage', result.message, 'success');
+                fetchCustomers();
+            } else {
+                showMessage('customerMessage', result.error || 'Failed to remove customer.', 'error');
+            }
+        } catch (error) {
+            console.error('Error removing customer:', error);
+            showMessage('customerMessage', 'Network error removing customer.', 'error');
+        }
+    }
+
+    // Reports Generation (Admin Panel)
+    document.getElementById('generateInventoryReport').addEventListener('click', async function() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('reportsMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+        try {
+            const response = await fetch('http://localhost:5000/reports/inventory', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/pdf'
+                },
+            });
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'inventory_report.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+                showMessage('reportsMessage', 'Inventory report generated successfully!', 'success');
+            } else {
+                const errorData = await response.json();
+                showMessage('reportsMessage', errorData.error || 'Failed to generate inventory report.', 'error');
+            }
+        } catch (error) {
+            console.error('Error generating inventory report:', error);
+            showMessage('reportsMessage', 'Network error during report generation.', 'error');
+        }
+    });
+
+    document.getElementById('generateShipmentsReport').addEventListener('click', async function() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('reportsMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+        try {
+            const response = await fetch('http://localhost:5000/reports/shipments', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/pdf'
+                },
+            });
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'shipments_report.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+                showMessage('reportsMessage', 'Shipments report generated successfully!', 'success');
+            } else {
+                const errorData = await response.json();
+                showMessage('reportsMessage', errorData.error || 'Failed to generate shipments report.', 'error');
+            }
+        } catch (error) {
+            console.error('Error generating shipments report:', error);
+            showMessage('reportsMessage', 'Network error during report generation.', 'error');
+        }
+    });
+
+    document.getElementById('generateCustomerOrderHistory').addEventListener('click', async function() {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            showMessage('reportsMessage', 'Admin not authenticated.', 'error');
+            return;
+        }
+        try {
+            const response = await fetch('http://localhost:5000/reports/customer_orders', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/pdf'
+                },
+            });
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'customer_order_history.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+                showMessage('reportsMessage', 'Customer order history report generated successfully!', 'success');
+            } else {
+                const errorData = await response.json();
+                showMessage('reportsMessage', errorData.error || 'Failed to generate customer order history report.', 'error');
+            }
+        } catch (error) {
+            console.error('Error generating customer order history report:', error);
+            showMessage('reportsMessage', 'Network error during report generation.', 'error');
+        }
+    });
+
+    // ... (keep all your existing functions and variables above this)
+
+    async function fetchProducts() {
+        try {
+            // Make a request to your backend's product API endpoint
+            const response = await fetch('http://localhost:5000/products'); // Adjust URL if your backend is different
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Failed to fetch products');
+            }
+            const products = await response.json();
+            console.log('Fetched products:', products); // For debugging
+
+            const productsContainer = document.getElementById('productsContainer');
+            productsContainer.innerHTML = ''; // Clear existing products
+
+            if (products.length === 0) {
+                productsContainer.innerHTML = '<p>No products found.</p>';
+                return;
+            }
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <h3>${product.name}</h3>
+                    <img src="${product.imageUrl}" alt="${product.name}" class="product-image">
+                    <p>${product.description}</p>
+                    <p>Price: $${parseFloat(product.price).toFixed(2)}</p>
+                    <p>Category: ${product.category}</p>
+                    <p>Stock: ${product.stock}</p>
+                    <button onclick="addToCart('${product.id}', '${product.name}', ${product.price})">Add to Cart</button>
+                `;
+                productsContainer.appendChild(productCard);
+            });
+        } catch (error) {
+            console.error('Error fetching products:', error);
+            showMessage('messageContainer', `Error loading products: ${error.message}`, 'error');
+        }
+    }
+    // This function also needs to fetch from the backend if it's populating product options
+    async function fetchItemsForOrderForm() {
+        try {
+            const response = await fetch('http://localhost:5000/products'); // Fetch products from backend
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Failed to fetch items for order form');
+            }
+            const products = await response.json();
+            
+            const productSelect = document.getElementById('itemSelect');
+            productSelect.innerHTML = '<option value="">Select a Product</option>'; // Clear existing options
+
+            products.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = `${product.name} ($${parseFloat(product.price).toFixed(2)})`;
+                option.setAttribute('data-price', parseFloat(product.price)); // Store price for calculation
+                productSelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error('Error fetching items for order form:', error);
+            showMessage('messageContainer', `Error loading products for order form: ${error.message}`, 'error');
+        }
+    }
+    // Your existing localProducts array (ensure it's not commented out)
+    // const localProducts = [
+    //     {
+    //         id: 'prod001', name: 'Industrial Conveyor Belt', description: 'Heavy-duty conveyor belt system for warehouses.',
+    //         price: 1200.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/000000/ffffff?text=Conveyor+Belt'
+    //     },
+    //     {
+    //         id: 'prod002', name: 'Forklift (Electric)', description: 'Electric forklift, 2-ton capacity, ideal for indoor use.',
+    //         price: 15000.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/555555/ffffff?text=Electric+Forklift'
+    //     },
+    //     {
+    //         id: 'prod003', name: 'Pallet Jack (Manual)', description: 'Standard manual pallet jack, 2.5-ton capacity.',
+    //         price: 250.00, stock: 25, image_url: 'https://via.placeholder.com/200x200/777777/ffffff?text=Pallet+Jack'
+    //     },
+    //     {
+    //         id: 'prod004', name: 'Warehouse Shelving Unit', description: 'Heavy-duty steel shelving, 2m height, 1.5m width.',
+    //         price: 400.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/999999/ffffff?text=Shelving+Unit'
+    //     },
+    //     {
+    //         id: 'prod005', name: 'Packaging Tape Dispenser', description: 'Ergonomic tape dispenser for efficient package sealing.',
+    //         price: 15.00, stock: 50, image_url: 'https://via.placeholder.com/200x200/aaaaaa/ffffff?text=Tape+Dispenser'
+    //     },
+    //     {
+    //         id: 'prod006', name: 'Barcode Scanner (Wireless)', description: 'Wireless 2D barcode scanner with long-range capability.',
+    //         price: 180.00, stock: 12, image_url: 'https://via.placeholder.com/200x200/bbbbbb/ffffff?text=Barcode+Scanner'
+    //     },
+    //     {
+    //         id: 'prod007', name: 'Shrink Wrap Machine', description: 'Semi-automatic shrink wrap machine for packaging.',
+    //         price: 2500.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/cccccc/ffffff?text=Shrink+Wrap+Machine'
+    //     },
+    //     {
+    //         id: 'prod008', name: 'Safety Cones (Set of 4)', description: 'Highly visible safety cones for warehouse demarcation.',
+    //         price: 40.00, stock: 30, image_url: 'https://via.placeholder.com/200x200/dddddd/ffffff?text=Safety+Cones'
+    //     },
+    //     {
+    //         id: 'prod009', name: 'Heavy Duty Dolly', description: 'Industrial strength dolly for moving heavy loads.',
+    //         price: 75.00, stock: 18, image_url: 'https://via.placeholder.com/200x200/eeeeee/ffffff?text=Heavy+Duty+Dolly'
+    //     },
+    //     {
+    //         id: 'prod010', name: 'Utility Knife (Retractable)', description: 'Safe and durable utility knife for cutting packaging.',
+    //         price: 8.00, stock: 100, image_url: 'https://via.placeholder.com/200x200/ffffff/000000?text=Utility+Knife'
+    //     },
+    //     {
+    //         id: 'prod011', name: 'Order Picking Cart', description: 'Multi-level cart for efficient order picking in warehouses.',
+    //         price: 180.00, stock: 7, image_url: 'https://via.placeholder.com/200x200/f0f0f0/333333?text=Picking+Cart'
+    //     },
+    //     {
+    //         id: 'prod012', name: 'Industrial Weighing Scale', description: 'High-precision digital scale for heavy packages.',
+    //         price: 350.00, stock: 4, image_url: 'https://via.placeholder.com/200x200/e0e0e0/333333?text=Weighing+Scale'
+    //     },
+    //     {
+    //         id: 'prod013', name: 'Loading Dock Light', description: 'LED loading dock light for improved visibility.',
+    //         price: 90.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/d0d0d0/333333?text=Dock+Light'
+    //     },
+    //     {
+    //         id: 'prod014', name: 'Safety Vest (High-Visibility)', description: 'ANSI Class 2 compliant safety vest.',
+    //         price: 20.00, stock: 50, image_url: 'https://via.placeholder.com/200x200/c0c0c0/333333?text=Safety+Vest'
+    //     },
+    //     {
+    //         id: 'prod015', name: 'Stretch Film Rolls (Case of 4)', description: 'Industrial-grade stretch film for pallet wrapping.',
+    //         price: 60.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/b0b0b0/333333?text=Stretch+Film'
+    //     },
+    //     {
+    //         id: 'prod016', name: 'Floor Scrubber (Walk-Behind)', description: 'Commercial walk-behind floor scrubber for large areas.',
+    //         price: 1800.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/a0a0a0/333333?text=Floor+Scrubber'
+    //     },
+    //     {
+    //         id: 'prod017', name: 'Pallet Strapping Kit', description: 'Manual strapping kit for securing loads on pallets.',
+    //         price: 110.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/909090/333333?text=Strapping+Kit'
+    //     },
+    //     {
+    //         id: 'prod018', name: 'Work Gloves (Cut-Resistant)', description: 'High-performance cut-resistant gloves for warehouse tasks.',
+    //         price: 25.00, stock: 40, image_url: 'https://via.placeholder.com/200x200/808080/333333?text=Work+Gloves'
+    //     },
+    //     {
+    //         id: 'prod019', name: 'Loading Ramp (Portable)', description: 'Portable aluminum loading ramp for vans and trucks.',
+    //         price: 550.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/707070/333333?text=Loading+Ramp'
+    //     },
+    //     {
+    //         id: 'prod020', name: 'First Aid Kit (Industrial)', description: 'Comprehensive first aid kit for industrial environments.',
+    //         price: 70.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/606060/333333?text=First+Aid+Kit'
+    //     },
+    //     {
+    //         id: 'prod021', name: 'Barcode Label Printer', description: 'Thermal transfer label printer for shipping labels.',
+    //         price: 300.00, stock: 6, image_url: 'https://via.placeholder.com/200x200/505050/333333?text=Label+Printer'
+    //     },
+    //     {
+    //         id: 'prod022', name: 'Hand Truck (Convertible)', description: 'Converts from 2-wheel hand truck to 4-wheel platform cart.',
+    //         price: 120.00, stock: 9, image_url: 'https://via.placeholder.com/200x200/404040/333333?text=Hand+Truck'
+    //     },
+    //     {
+    //         id: 'prod023', name: 'Caster Wheels (Set of 4)', description: 'Heavy-duty swivel casters for industrial equipment.',
+    //         price: 50.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/303030/333333?text=Caster+Wheels'
+    //     },
+    //     {
+    //         id: 'prod024', name: 'Stretch Film Dispenser', description: 'Manual stretch film dispenser for ergonomic wrapping.',
+    //         price: 30.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/202020/333333?text=Film+Dispenser'
+    //     },
+    //     {
+    //         id: 'prod025', name: 'Utility Cart (3-Tier)', description: 'Durable plastic utility cart with three shelves.',
+    //         price: 95.00, stock: 11, image_url: 'https://via.placeholder.com/200x200/101010/333333?text=Utility+Cart'
+    //     },
+    //     {
+    //         id: 'prod026', name: 'Safety Goggles (Anti-Fog)', description: 'Clear anti-fog safety goggles for eye protection.',
+    //         price: 10.00, stock: 60, image_url: 'https://via.placeholder.com/200x200/050505/333333?text=Safety+Goggles'
+    //     },
+    //     {
+    //         id: 'prod027', name: 'Pallet Strapping Seals (Box)', description: 'Metal seals for polypropylene strapping.',
+    //         price: 45.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/151515/333333?text=Strapping+Seals'
+    //     },
+    //     {
+    //         id: 'prod028', name: 'Dock Bumper (Rubber)', description: 'Durable rubber dock bumper for impact protection.',
+    //         price: 70.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/252525/333333?text=Dock+Bumper'
+    //     },
+    //     {
+    //         id: 'prod029', name: 'Warehouse Fan (Pedestal)', description: 'Industrial pedestal fan for air circulation.',
+    //         price: 150.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/353535/333333?text=Warehouse+Fan'
+    //     },
+    //     {
+    //         id: 'prod030', name: 'Packing Peanuts (Biodegradable)', description: 'Large bag of eco-friendly packing peanuts.',
+    //         price: 35.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/454545/333333?text=Packing+Peanuts'
+    //     },
+    //     {
+    //         id: 'prod031', name: 'Industrial Vacuum Cleaner', description: 'Wet/dry industrial vacuum for demanding cleaning tasks.',
+    //         price: 450.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/555555/333333?text=Vacuum+Cleaner'
+    //     },
+    //     {
+    //         id: 'prod032', name: 'Cable Protectors (Outdoor)', description: 'Durable rubber cable protectors for high-traffic areas.',
+    //         price: 85.00, stock: 7, image_url: 'https://via.placeholder.com/200x200/656565/333333?text=Cable+Protectors'
+    //     },
+    //     {
+    //         id: 'prod033', name: 'Hazardous Waste Drum', description: '55-gallon steel drum for safe hazardous waste storage.',
+    //         price: 120.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/757575/333333?text=Waste+Drum'
+    //     },
+    //     {
+    //         id: 'prod034', name: 'Absorbent Pads (Oil & Chemical)', description: 'Highly absorbent pads for spill containment.',
+    //         price: 55.00, stock: 12, image_url: 'https://via.placeholder.com/200x200/858585/333333?text=Absorbent+Pads'
+    //     },
+    //     {
+    //         id: 'prod035', name: 'Drum Dolly (Steel)', description: 'Heavy-duty steel drum dolly for easy transport.',
+    //         price: 90.00, stock: 6, image_url: 'https://via.placeholder.com/200x200/959595/333333?text=Drum+Dolly'
+    //     },
+    //     {
+    //         id: 'prod036', name: 'Work Bench (Heavy-Duty)', description: 'Steel work bench with built-in storage drawers.',
+    //         price: 600.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/a5a5a5/333333?text=Work+Bench'
+    //     },
+    //     {
+    //         id: 'prod037', name: 'Safety Ladder (Platform)', description: 'Industrial platform ladder with handrails.',
+    //         price: 320.00, stock: 4, image_url: 'https://via.placeholder.com/200x200/b5b5b5/333333?text=Safety+Ladder'
+    //     },
+    //     {
+    //         id: 'prod038', name: 'Emergency Shower Station', description: 'Wall-mounted emergency eye wash and shower station.',
+    //         price: 750.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/c5c5c5/333333?text=Emergency+Shower'
+    //     },
+    //     {
+    //         id: 'prod039', name: 'Fire Extinguisher (ABC Rated)', description: '5lb ABC dry chemical fire extinguisher.',
+    //         price: 45.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/d5d5d5/333333?text=Fire+Extinguisher'
+    //     },
+    //     {
+    //         id: 'prod040', name: 'Spill Kit (Universal)', description: 'Portable spill kit for quick response to spills.',
+    //         price: 180.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/e5e5e5/333333?text=Spill+Kit'
+    //     },
+    //     {
+    //         id: 'prod041', name: 'Gantry Crane (Portable)', description: 'Portable aluminum gantry crane, 1-ton capacity.',
+    //         price: 1500.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/f5f5f5/333333?text=Gantry+Crane'
+    //     },
+    //     {
+    //         id: 'prod042', name: 'Pallet Rack (Heavy-Duty)', description: 'Industrial steel pallet rack for warehouse storage.',
+    //         price: 250.00, stock: 6, image_url: 'https://via.placeholder.com/200x200/0f0f0f/ffffff?text=Pallet+Rack'
+    //     },
+    //     {
+    //         id: 'prod043', name: 'Loading Dock Seal', description: 'Inflatable loading dock seal for energy efficiency.',
+    //         price: 900.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/1f1f1f/ffffff?text=Dock+Seal'
+    //     },
+    //     {
+    //         id: 'prod044', name: 'Industrial Shredder', description: 'High-capacity industrial shredder for cardboard and plastic.',
+    //         price: 3000.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/2f2f2f/ffffff?text=Industrial+Shredder'
+    //     },
+    //     {
+    //         id: 'prod045', name: 'Safety Barrier (Expandable)', description: 'Portable, expandable safety barrier for restricted areas.',
+    //         price: 100.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/3f3f3f/ffffff?text=Safety+Barrier'
+    //     },
+    //     {
+    //         id: 'prod046', name: 'Magnetic Sweeper', description: 'Push-type magnetic sweeper for collecting metal debris.',
+    //         price: 160.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/4f4f4f/ffffff?text=Magnetic+Sweeper'
+    //     },
+    //     {
+    //         id: 'prod047', name: 'Drum Faucet (Self-Closing)', description: 'Self-closing drum faucet for dispensing liquids safely.',
+    //         price: 40.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/5f5f5f/ffffff?text=Drum+Faucet'
+    //     },
+    //     {
+    //         id: 'prod048', name: 'Container Ramp', description: 'Heavy-duty steel ramp for container loading/unloading.',
+    //         price: 700.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/6f6f6f/ffffff?text=Container+Ramp'
+    //     },
+    //     {
+    //         id: 'prod049', name: 'Guard Rail (Modular)', description: 'Modular steel guard rail system for protecting equipment.',
+    //         price: 220.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/7f7f7f/ffffff?text=Guard+Rail'
+    //     },
+    //     {
+    //         id: 'prod050', name: 'Security Camera (IP)', description: 'Outdoor IP security camera with night vision.',
+    //         price: 180.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/333333/ffffff?text=Security+Camera'
+    //     },
+    //     {
+    //         id: 'prod051', name: 'Pallet Wrapper (Semi-Auto)', description: 'Semi-automatic stretch wrap machine for palletized goods.',
+    //         price: 3500.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/1a1a1a/ffffff?text=Pallet+Wrapper'
+    //     },
+    //     {
+    //         id: 'prod052', name: 'Dock Plate (Aluminum)', description: 'Lightweight aluminum dock plate for bridging gaps between truck and dock.',
+    //         price: 280.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/444444/ffffff?text=Dock+Plate'
+    //     },
+    //     {
+    //         id: 'prod053', name: 'Strapping Tool Kit', description: 'Manual strapping tool kit for securing heavy loads to pallets.',
+    //         price: 140.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/777777/ffffff?text=Strapping+Kit'
+    //     },
+    //     {
+    //         id: 'prod054', name: 'Drum Handler (Forklift Mount)', description: 'Attachment for forklift to safely move and stack drums.',
+    //         price: 600.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/999999/ffffff?text=Drum+Handler'
+    //     },
+    //     {
+    //         id: 'prod055', name: 'Packaging Foam Rolls', description: 'Protective foam rolls for cushioning delicate items.',
+    //         price: 50.00, stock: 25, image_url: 'https://via.placeholder.com/200x200/aaaaaa/ffffff?text=Foam+Rolls'
+    //     },
+    //     {
+    //         id: 'prod056', name: 'Electric Hoist (Chain)', description: 'Electric chain hoist, 1-ton capacity, for overhead lifting.',
+    //         price: 800.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/bbbbbb/ffffff?text=Electric+Hoist'
+    //     },
+    //     {
+    //         id: 'prod057', name: 'Pallet Scale (Floor)', description: 'Low-profile floor scale for weighing pallets.',
+    //         price: 1200.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/cccccc/ffffff?text=Pallet+Scale'
+    //     },
+    //     {
+    //         id: 'prod058', name: 'Safety Cabinet (Flammable Liquids)', description: 'Fire-resistant cabinet for storing flammable liquids.',
+    //         price: 400.00, stock: 4, image_url: 'https://via.placeholder.com/200x200/dddddd/ffffff?text=Safety+Cabinet'
+    //     },
+    //     {
+    //         id: 'prod059', name: 'Industrial Work Lights', description: 'Portable LED work lights for bright illumination.',
+    //         price: 70.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/eeeeee/ffffff?text=Work+Lights'
+    //     },
+    //     {
+    //         id: 'prod060', name: 'Dock Leveler (Mechanical)', description: 'Mechanical dock leveler for seamless truck loading.',
+    //         price: 2500.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/ffffff/000000?text=Dock+Leveler'
+    //     },
+    //     {
+    //         id: 'prod061', name: 'Stretch Film Machine (Automatic)', description: 'Fully automatic stretch wrap machine with conveyor.',
+    //         price: 8000.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/f0f0f0/333333?text=Auto+Stretch+Film'
+    //     },
+    //     {
+    //         id: 'prod062', name: 'Drum Pump (Manual)', description: 'Manual rotary pump for dispensing liquids from drums.',
+    //         price: 55.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/e0e0e0/333333?text=Drum+Pump'
+    //     },
+    //     {
+    //         id: 'prod063', name: 'Conveyor Rollers (Replacement)', description: 'Set of replacement rollers for conveyor systems.',
+    //         price: 20.00, stock: 50, image_url: 'https://via.placeholder.com/200x200/d0d0d0/333333?text=Conveyor+Rollers'
+    //     },
+    //     {
+    //         id: 'prod064', name: 'Air Compressor (Industrial)', description: 'High-capacity air compressor for pneumatic tools.',
+    //         price: 950.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/c0c0c0/333333?text=Air+Compressor'
+    //     },
+    //     {
+    //         id: 'prod065', name: 'Warehouse Safety Mirror', description: 'Dome safety mirror for blind spots in warehouses.',
+    //         price: 80.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/b0b0b0/333333?text=Safety+Mirror'
+    //     },
+    //     {
+    //         id: 'prod066', name: 'Hand Strapping Tool', description: 'Manual tensioner and sealer for steel strapping.',
+    //         price: 150.00, stock: 7, image_url: 'https://via.placeholder.com/200x200/a0a0a0/333333?text=Hand+Strapping+Tool'
+    //     },
+    //     {
+    //         id: 'prod067', name: 'Pallet Puller', description: 'Heavy-duty pallet puller for moving pallets with a forklift.',
+    //         price: 130.00, stock: 9, image_url: 'https://via.placeholder.com/200x200/909090/333333?text=Pallet+Puller'
+    //     },
+    //     {
+    //         id: 'prod068', name: 'Work Platform (Mobile)', description: 'Mobile work platform with safety rails and locking casters.',
+    //         price: 400.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/808080/333333?text=Work+Platform'
+    //     },
+    //     {
+    //         id: 'prod069', name: 'Safety Sign (Exit)', description: 'Illuminated exit sign for emergency egress.',
+    //         price: 30.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/707070/333333?text=Exit+Sign'
+    //     },
+    //     {
+    //         id: 'prod070', name: 'Bundling Film (Hand Grade)', description: 'Small rolls of stretch film for bundling items.',
+    //         price: 18.00, stock: 40, image_url: 'https://via.placeholder.com/200x200/606060/333333?text=Bundling+Film'
+    //     },
+    //     {
+    //         id: 'prod071', name: 'Label Dispenser (Manual)', description: 'Tabletop manual label dispenser for roll labels.',
+    //         price: 60.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/505050/333333?text=Label+Dispenser'
+    //     },
+    //     {
+    //         id: 'prod072', name: 'Boltless Shelving Unit', description: 'Easy-assembly boltless shelving for general storage.',
+    //         price: 150.00, stock: 12, image_url: 'https://via.placeholder.com/200x200/404040/333333?text=Boltless+Shelving'
+    //     },
+    //     {
+    //         id: 'prod073', name: 'Drum Funnel (Polyethylene)', description: 'Large polyethylene funnel for safely filling drums.',
+    //         price: 25.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/303030/333333?text=Drum+Funnel'
+    //     },
+    //     {
+    //         id: 'prod074', name: 'Safety Cutter (Box Cutter)', description: 'Spring-loaded safety cutter to prevent accidents.',
+    //         price: 12.00, stock: 30, image_url: 'https://via.placeholder.com/200x200/202020/333333?text=Safety+Cutter'
+    //     },
+    //     {
+    //         id: 'prod075', name: 'Heavy Duty Tarps', description: 'Waterproof heavy-duty tarpaulins for covering goods.',
+    //         price: 40.00, stock: 18, image_url: 'https://via.placeholder.com/200x200/101010/333333?text=Heavy+Duty+Tarps'
+    //     },
+    //     {
+    //         id: 'prod076', name: 'Crossover Stairs', description: 'Modular aluminum crossover stairs for obstacles.',
+    //         price: 800.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/050505/333333?text=Crossover+Stairs'
+    //     },
+    //     {
+    //         id: 'prod077', name: 'Mobile Workstation', description: 'Portable workstation with lockable drawers and casters.',
+    //         price: 350.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/dddddd/333333?text=Mobile+Workstation'
+    //     }
+    // ];
+
+    // function displayLocalProducts() {
+    //     const productsContainer = document.getElementById('products-container');
+
+    //     // Clear any existing content in the container
+    //     if (productsContainer) {
+    //         productsContainer.innerHTML = '';
+
+    //         localProducts.forEach(product => {
+    //             const productCard = document.createElement('div');
+    //             productCard.className = 'product-card'; // Add a class for styling
+
+    //             productCard.innerHTML = `
+    //                 <img src="${product.image_url}" alt="${product.name}" class="product-image">
+    //                 <h3 class="product-name">${product.name}</h3>
+    //                 <p class="product-description">${product.description}</p>
+    //                 <p class="product-price">$${parseFloat(product.price).toFixed(2)}</p>
+    //                 <p class="product-stock">Stock: ${product.stock}</p>
+    //                 <button class="add-to-cart-btn" data-product-id="${product.id}">Add to Cart</button>
+    //             `;
+    //             productsContainer.appendChild(productCard);
+    //         });
+    //     } else {
+    //         console.error("Product container with ID 'products-container' not found.");
+    //     }
+    // }
+
+    // // Call the function when the DOM is fully loaded
+    // document.addEventListener('DOMContentLoaded', () => {
+    //     // ... any existing DOMContentLoaded listeners you have ...
+    //     displayLocalProducts();
+    //      // <--- ADD THIS LINE TO CALL THE FUNCTION
+    // });
+
+    // Keep your loadProductsLocally() if it's still used for the order form dropdown
+    function loadProductsLocally() {
+        const products = localProducts;
+        const productSelect = document.getElementById('itemSelect');
+        if (productSelect) {
+            productSelect.innerHTML = '<option value=\"\">Select a Product</option>';
+            products.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.id;
+                option.textContent = `${product.name} ($${parseFloat(product.price).toFixed(2)})`;
+                option.setAttribute('data-price', parseFloat(product.price));
+                productSelect.appendChild(option);
+            });
+        } else {
+            console.warn("Element with ID 'itemSelect' not found. Cannot populate product options.");
+        }
+    }
+
+    // If you need to initialize the order form dropdown as well, call it here:
+    //  document.addEventListener('DOMContentLoaded', () => {
+        loadProductsLocally();
+    //  });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const productsGrid = document.getElementById("productsGrid");
+  const noProductsMessage = document.getElementById("noProductsMessage");
+
+  async function loadProducts() {
+    try {
+      const res = await fetch("http://localhost:5000/products");
+      const products = await res.json();
+
+      if (!products || products.length === 0) {
+        noProductsMessage.style.display = "block";
+        return;
+      }
+
+      noProductsMessage.style.display = "none";
+      productsGrid.innerHTML = "";
+
+      products.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <img src="${product.image_url}" alt="${product.name}" />
+          <div class="product-card-content">
+            <h3>${product.name}</h3>
+            <p>${product.description || 'No description available'}</p>
+            <p><strong>Price:</strong> $${product.price.toFixed(2)}</p>
+            <p><strong>Stock:</strong> ${product.stock || product.quantity || 0}</p>
+          </div>
+        `;
+        productsGrid.appendChild(card);
+      });
+    } catch (err) {
+      console.error("Error loading products:", err);
+      noProductsMessage.textContent = "Failed to load products.";
+      noProductsMessage.style.display = "block";
+    }
+  }
+
+  document.querySelectorAll("a[data-page='products-page'], button[data-page='products-page']").forEach(el => {
+    el.addEventListener("click", () => {
+      loadProducts();
+    });
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const navLinks = document.querySelectorAll("[data-page]");
+  const sections = document.querySelectorAll("main section, section");
+
+  function showSection(id) {
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const pageId = link.getAttribute("data-page");
+      showSection(pageId);
+    });
+  });
+});
+</script>
+<script>
+const localProducts = [
+        {
+            id: 'prod001', name: 'Industrial Conveyor Belt', description: 'Heavy-duty conveyor belt system for warehouses.',
+            price: 1200.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/000000/ffffff?text=Conveyor+Belt'
+        },
+        {
+            id: 'prod002', name: 'Forklift (Electric)', description: 'Electric forklift, 2-ton capacity, ideal for indoor use.',
+            price: 15000.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/555555/ffffff?text=Electric+Forklift'
+        },
+        {
+            id: 'prod003', name: 'Pallet Jack (Manual)', description: 'Standard manual pallet jack, 2.5-ton capacity.',
+            price: 250.00, stock: 25, image_url: 'https://via.placeholder.com/200x200/777777/ffffff?text=Pallet+Jack'
+        },
+        {
+            id: 'prod004', name: 'Warehouse Shelving Unit', description: 'Heavy-duty steel shelving, 2m height, 1.5m width.',
+            price: 400.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/999999/ffffff?text=Shelving+Unit'
+        },
+        {
+            id: 'prod005', name: 'Packaging Tape Dispenser', description: 'Ergonomic tape dispenser for efficient package sealing.',
+            price: 15.00, stock: 50, image_url: 'https://via.placeholder.com/200x200/aaaaaa/ffffff?text=Tape+Dispenser'
+        },
+        {
+            id: 'prod006', name: 'Barcode Scanner (Wireless)', description: 'Wireless 2D barcode scanner with long-range capability.',
+            price: 180.00, stock: 12, image_url: 'https://via.placeholder.com/200x200/bbbbbb/ffffff?text=Barcode+Scanner'
+        },
+        {
+            id: 'prod007', name: 'Shrink Wrap Machine', description: 'Semi-automatic shrink wrap machine for packaging.',
+            price: 2500.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/cccccc/ffffff?text=Shrink+Wrap+Machine'
+        },
+        {
+            id: 'prod008', name: 'Safety Cones (Set of 4)', description: 'Highly visible safety cones for warehouse demarcation.',
+            price: 40.00, stock: 30, image_url: 'https://via.placeholder.com/200x200/dddddd/ffffff?text=Safety+Cones'
+        },
+        {
+            id: 'prod009', name: 'Heavy Duty Dolly', description: 'Industrial strength dolly for moving heavy loads.',
+            price: 75.00, stock: 18, image_url: 'https://via.placeholder.com/200x200/eeeeee/ffffff?text=Heavy+Duty+Dolly'
+        },
+        {
+            id: 'prod010', name: 'Utility Knife (Retractable)', description: 'Safe and durable utility knife for cutting packaging.',
+            price: 8.00, stock: 100, image_url: 'https://via.placeholder.com/200x200/ffffff/000000?text=Utility+Knife'
+        },
+        {
+            id: 'prod011', name: 'Order Picking Cart', description: 'Multi-level cart for efficient order picking in warehouses.',
+            price: 180.00, stock: 7, image_url: 'https://via.placeholder.com/200x200/f0f0f0/333333?text=Picking+Cart'
+        },
+        {
+            id: 'prod012', name: 'Industrial Weighing Scale', description: 'High-precision digital scale for heavy packages.',
+            price: 350.00, stock: 4, image_url: 'https://via.placeholder.com/200x200/e0e0e0/333333?text=Weighing+Scale'
+        },
+        {
+            id: 'prod013', name: 'Loading Dock Light', description: 'LED loading dock light for improved visibility.',
+            price: 90.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/d0d0d0/333333?text=Dock+Light'
+        },
+        {
+            id: 'prod014', name: 'Safety Vest (High-Visibility)', description: 'ANSI Class 2 compliant safety vest.',
+            price: 20.00, stock: 50, image_url: 'https://via.placeholder.com/200x200/c0c0c0/333333?text=Safety+Vest'
+        },
+        {
+            id: 'prod015', name: 'Stretch Film Rolls (Case of 4)', description: 'Industrial-grade stretch film for pallet wrapping.',
+            price: 60.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/b0b0b0/333333?text=Stretch+Film'
+        },
+        {
+            id: 'prod016', name: 'Floor Scrubber (Walk-Behind)', description: 'Commercial walk-behind floor scrubber for large areas.',
+            price: 1800.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/a0a0a0/333333?text=Floor+Scrubber'
+        },
+        {
+            id: 'prod017', name: 'Pallet Strapping Kit', description: 'Manual strapping kit for securing loads on pallets.',
+            price: 110.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/909090/333333?text=Strapping+Kit'
+        },
+        {
+            id: 'prod018', name: 'Work Gloves (Cut-Resistant)', description: 'High-performance cut-resistant gloves for warehouse tasks.',
+            price: 25.00, stock: 40, image_url: 'https://via.placeholder.com/200x200/808080/333333?text=Work+Gloves'
+        },
+        {
+            id: 'prod019', name: 'Loading Ramp (Portable)', description: 'Portable aluminum loading ramp for vans and trucks.',
+            price: 550.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/707070/333333?text=Loading+Ramp'
+        },
+        {
+            id: 'prod020', name: 'First Aid Kit (Industrial)', description: 'Comprehensive first aid kit for industrial environments.',
+            price: 70.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/606060/333333?text=First+Aid+Kit'
+        },
+        {
+            id: 'prod021', name: 'Barcode Label Printer', description: 'Thermal transfer label printer for shipping labels.',
+            price: 300.00, stock: 6, image_url: 'https://via.placeholder.com/200x200/505050/333333?text=Label+Printer'
+        },
+        {
+            id: 'prod022', name: 'Hand Truck (Convertible)', description: 'Converts from 2-wheel hand truck to 4-wheel platform cart.',
+            price: 120.00, stock: 9, image_url: 'https://via.placeholder.com/200x200/404040/333333?text=Hand+Truck'
+        },
+        {
+            id: 'prod023', name: 'Caster Wheels (Set of 4)', description: 'Heavy-duty swivel casters for industrial equipment.',
+            price: 50.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/303030/333333?text=Caster+Wheels'
+        },
+        {
+            id: 'prod024', name: 'Stretch Film Dispenser', description: 'Manual stretch film dispenser for ergonomic wrapping.',
+            price: 30.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/202020/333333?text=Film+Dispenser'
+        },
+        {
+            id: 'prod025', name: 'Utility Cart (3-Tier)', description: 'Durable plastic utility cart with three shelves.',
+            price: 95.00, stock: 11, image_url: 'https://via.placeholder.com/200x200/101010/333333?text=Utility+Cart'
+        },
+        {
+            id: 'prod026', name: 'Safety Goggles (Anti-Fog)', description: 'Clear anti-fog safety goggles for eye protection.',
+            price: 10.00, stock: 60, image_url: 'https://via.placeholder.com/200x200/050505/333333?text=Safety+Goggles'
+        },
+        {
+            id: 'prod027', name: 'Pallet Strapping Seals (Box)', description: 'Metal seals for polypropylene strapping.',
+            price: 45.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/151515/333333?text=Strapping+Seals'
+        },
+        {
+            id: 'prod028', name: 'Dock Bumper (Rubber)', description: 'Durable rubber dock bumper for impact protection.',
+            price: 70.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/252525/333333?text=Dock+Bumper'
+        },
+        {
+            id: 'prod029', name: 'Warehouse Fan (Pedestal)', description: 'Industrial pedestal fan for air circulation.',
+            price: 150.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/353535/333333?text=Warehouse+Fan'
+        },
+        {
+            id: 'prod030', name: 'Packing Peanuts (Biodegradable)', description: 'Large bag of eco-friendly packing peanuts.',
+            price: 35.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/454545/333333?text=Packing+Peanuts'
+        },
+        {
+            id: 'prod031', name: 'Industrial Vacuum Cleaner', description: 'Wet/dry industrial vacuum for demanding cleaning tasks.',
+            price: 450.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/555555/333333?text=Vacuum+Cleaner'
+        },
+        {
+            id: 'prod032', name: 'Cable Protectors (Outdoor)', description: 'Durable rubber cable protectors for high-traffic areas.',
+            price: 85.00, stock: 7, image_url: 'https://via.placeholder.com/200x200/656565/333333?text=Cable+Protectors'
+        },
+        {
+            id: 'prod033', name: 'Hazardous Waste Drum', description: '55-gallon steel drum for safe hazardous waste storage.',
+            price: 120.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/757575/333333?text=Waste+Drum'
+        },
+        {
+            id: 'prod034', name: 'Absorbent Pads (Oil & Chemical)', description: 'Highly absorbent pads for spill containment.',
+            price: 55.00, stock: 12, image_url: 'https://via.placeholder.com/200x200/858585/333333?text=Absorbent+Pads'
+        },
+        {
+            id: 'prod035', name: 'Drum Dolly (Steel)', description: 'Heavy-duty steel drum dolly for easy transport.',
+            price: 90.00, stock: 6, image_url: 'https://via.placeholder.com/200x200/959595/333333?text=Drum+Dolly'
+        },
+        {
+            id: 'prod036', name: 'Work Bench (Heavy-Duty)', description: 'Steel work bench with built-in storage drawers.',
+            price: 600.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/a5a5a5/333333?text=Work+Bench'
+        },
+        {
+            id: 'prod037', name: 'Safety Ladder (Platform)', description: 'Industrial platform ladder with handrails.',
+            price: 320.00, stock: 4, image_url: 'https://via.placeholder.com/200x200/b5b5b5/333333?text=Safety+Ladder'
+        },
+        {
+            id: 'prod038', name: 'Emergency Shower Station', description: 'Wall-mounted emergency eye wash and shower station.',
+            price: 750.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/c5c5c5/333333?text=Emergency+Shower'
+        },
+        {
+            id: 'prod039', name: 'Fire Extinguisher (ABC Rated)', description: '5lb ABC dry chemical fire extinguisher.',
+            price: 45.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/d5d5d5/333333?text=Fire+Extinguisher'
+        },
+        {
+            id: 'prod040', name: 'Spill Kit (Universal)', description: 'Portable spill kit for quick response to spills.',
+            price: 180.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/e5e5e5/333333?text=Spill+Kit'
+        },
+        {
+            id: 'prod041', name: 'Gantry Crane (Portable)', description: 'Portable aluminum gantry crane, 1-ton capacity.',
+            price: 1500.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/f5f5f5/333333?text=Gantry+Crane'
+        },
+        {
+            id: 'prod042', name: 'Pallet Rack (Heavy-Duty)', description: 'Industrial steel pallet rack for warehouse storage.',
+            price: 250.00, stock: 6, image_url: 'https://via.placeholder.com/200x200/0f0f0f/ffffff?text=Pallet+Rack'
+        },
+        {
+            id: 'prod043', name: 'Loading Dock Seal', description: 'Inflatable loading dock seal for energy efficiency.',
+            price: 900.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/1f1f1f/ffffff?text=Dock+Seal'
+        },
+        {
+            id: 'prod044', name: 'Industrial Shredder', description: 'High-capacity industrial shredder for cardboard and plastic.',
+            price: 3000.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/2f2f2f/ffffff?text=Industrial+Shredder'
+        },
+        {
+            id: 'prod045', name: 'Safety Barrier (Expandable)', description: 'Portable, expandable safety barrier for restricted areas.',
+            price: 100.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/3f3f3f/ffffff?text=Safety+Barrier'
+        },
+        {
+            id: 'prod046', name: 'Magnetic Sweeper', description: 'Push-type magnetic sweeper for collecting metal debris.',
+            price: 160.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/4f4f4f/ffffff?text=Magnetic+Sweeper'
+        },
+        {
+            id: 'prod047', name: 'Drum Faucet (Self-Closing)', description: 'Self-closing drum faucet for dispensing liquids safely.',
+            price: 40.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/5f5f5f/ffffff?text=Drum+Faucet'
+        },
+        {
+            id: 'prod048', name: 'Container Ramp', description: 'Heavy-duty steel ramp for container loading/unloading.',
+            price: 700.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/6f6f6f/ffffff?text=Container+Ramp'
+        },
+        {
+            id: 'prod049', name: 'Guard Rail (Modular)', description: 'Modular steel guard rail system for protecting equipment.',
+            price: 220.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/7f7f7f/ffffff?text=Guard+Rail'
+        },
+        {
+            id: 'prod050', name: 'Security Camera (IP)', description: 'Outdoor IP security camera with night vision.',
+            price: 180.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/333333/ffffff?text=Security+Camera'
+        },
+        {
+            id: 'prod051', name: 'Pallet Wrapper (Semi-Auto)', description: 'Semi-automatic stretch wrap machine for palletized goods.',
+            price: 3500.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/1a1a1a/ffffff?text=Pallet+Wrapper'
+        },
+        {
+            id: 'prod052', name: 'Dock Plate (Aluminum)', description: 'Lightweight aluminum dock plate for bridging gaps between truck and dock.',
+            price: 280.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/444444/ffffff?text=Dock+Plate'
+        },
+        {
+            id: 'prod053', name: 'Strapping Tool Kit', description: 'Manual strapping tool kit for securing heavy loads to pallets.',
+            price: 140.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/777777/ffffff?text=Strapping+Kit'
+        },
+        {
+            id: 'prod054', name: 'Drum Handler (Forklift Mount)', description: 'Attachment for forklift to safely move and stack drums.',
+            price: 600.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/999999/ffffff?text=Drum+Handler'
+        },
+        {
+            id: 'prod055', name: 'Packaging Foam Rolls', description: 'Protective foam rolls for cushioning delicate items.',
+            price: 50.00, stock: 25, image_url: 'https://via.placeholder.com/200x200/aaaaaa/ffffff?text=Foam+Rolls'
+        },
+        {
+            id: 'prod056', name: 'Electric Hoist (Chain)', description: 'Electric chain hoist, 1-ton capacity, for overhead lifting.',
+            price: 800.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/bbbbbb/ffffff?text=Electric+Hoist'
+        },
+        {
+            id: 'prod057', name: 'Pallet Scale (Floor)', description: 'Low-profile floor scale for weighing pallets.',
+            price: 1200.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/cccccc/ffffff?text=Pallet+Scale'
+        },
+        {
+            id: 'prod058', name: 'Safety Cabinet (Flammable Liquids)', description: 'Fire-resistant cabinet for storing flammable liquids.',
+            price: 400.00, stock: 4, image_url: 'https://via.placeholder.com/200x200/dddddd/ffffff?text=Safety+Cabinet'
+        },
+        {
+            id: 'prod059', name: 'Industrial Work Lights', description: 'Portable LED work lights for bright illumination.',
+            price: 70.00, stock: 8, image_url: 'https://via.placeholder.com/200x200/eeeeee/ffffff?text=Work+Lights'
+        },
+        {
+            id: 'prod060', name: 'Dock Leveler (Mechanical)', description: 'Mechanical dock leveler for seamless truck loading.',
+            price: 2500.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/ffffff/000000?text=Dock+Leveler'
+        },
+        {
+            id: 'prod061', name: 'Stretch Film Machine (Automatic)', description: 'Fully automatic stretch wrap machine with conveyor.',
+            price: 8000.00, stock: 1, image_url: 'https://via.placeholder.com/200x200/f0f0f0/333333?text=Auto+Stretch+Film'
+        },
+        {
+            id: 'prod062', name: 'Drum Pump (Manual)', description: 'Manual rotary pump for dispensing liquids from drums.',
+            price: 55.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/e0e0e0/333333?text=Drum+Pump'
+        },
+        {
+            id: 'prod063', name: 'Conveyor Rollers (Replacement)', description: 'Set of replacement rollers for conveyor systems.',
+            price: 20.00, stock: 50, image_url: 'https://via.placeholder.com/200x200/d0d0d0/333333?text=Conveyor+Rollers'
+        },
+        {
+            id: 'prod064', name: 'Air Compressor (Industrial)', description: 'High-capacity air compressor for pneumatic tools.',
+            price: 950.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/c0c0c0/333333?text=Air+Compressor'
+        },
+        {
+            id: 'prod065', name: 'Warehouse Safety Mirror', description: 'Dome safety mirror for blind spots in warehouses.',
+            price: 80.00, stock: 10, image_url: 'https://via.placeholder.com/200x200/b0b0b0/333333?text=Safety+Mirror'
+        },
+        {
+            id: 'prod066', name: 'Hand Strapping Tool', description: 'Manual tensioner and sealer for steel strapping.',
+            price: 150.00, stock: 7, image_url: 'https://via.placeholder.com/200x200/a0a0a0/333333?text=Hand+Strapping+Tool'
+        },
+        {
+            id: 'prod067', name: 'Pallet Puller', description: 'Heavy-duty pallet puller for moving pallets with a forklift.',
+            price: 130.00, stock: 9, image_url: 'https://via.placeholder.com/200x200/909090/333333?text=Pallet+Puller'
+        },
+        {
+            id: 'prod068', name: 'Work Platform (Mobile)', description: 'Mobile work platform with safety rails and locking casters.',
+            price: 400.00, stock: 3, image_url: 'https://via.placeholder.com/200x200/808080/333333?text=Work+Platform'
+        },
+        {
+            id: 'prod069', name: 'Safety Sign (Exit)', description: 'Illuminated exit sign for emergency egress.',
+            price: 30.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/707070/333333?text=Exit+Sign'
+        },
+        {
+            id: 'prod070', name: 'Bundling Film (Hand Grade)', description: 'Small rolls of stretch film for bundling items.',
+            price: 18.00, stock: 40, image_url: 'https://via.placeholder.com/200x200/606060/333333?text=Bundling+Film'
+        },
+        {
+            id: 'prod071', name: 'Label Dispenser (Manual)', description: 'Tabletop manual label dispenser for roll labels.',
+            price: 60.00, stock: 15, image_url: 'https://via.placeholder.com/200x200/505050/333333?text=Label+Dispenser'
+        },
+        {
+            id: 'prod072', name: 'Boltless Shelving Unit', description: 'Easy-assembly boltless shelving for general storage.',
+            price: 150.00, stock: 12, image_url: 'https://via.placeholder.com/200x200/404040/333333?text=Boltless+Shelving'
+        },
+        {
+            id: 'prod073', name: 'Drum Funnel (Polyethylene)', description: 'Large polyethylene funnel for safely filling drums.',
+            price: 25.00, stock: 20, image_url: 'https://via.placeholder.com/200x200/303030/333333?text=Drum+Funnel'
+        },
+        {
+            id: 'prod074', name: 'Safety Cutter (Box Cutter)', description: 'Spring-loaded safety cutter to prevent accidents.',
+            price: 12.00, stock: 30, image_url: 'https://via.placeholder.com/200x200/202020/333333?text=Safety+Cutter'
+        },
+        {
+            id: 'prod075', name: 'Heavy Duty Tarps', description: 'Waterproof heavy-duty tarpaulins for covering goods.',
+            price: 40.00, stock: 18, image_url: 'https://via.placeholder.com/200x200/101010/333333?text=Heavy+Duty+Tarps'
+        },
+        {
+            id: 'prod076', name: 'Crossover Stairs', description: 'Modular aluminum crossover stairs for obstacles.',
+            price: 800.00, stock: 2, image_url: 'https://via.placeholder.com/200x200/050505/333333?text=Crossover+Stairs'
+        },
+        {
+            id: 'prod077', name: 'Mobile Workstation', description: 'Portable workstation with lockable drawers and casters.',
+            price: 350.00, stock: 5, image_url: 'https://via.placeholder.com/200x200/dddddd/333333?text=Mobile+Workstation'
+        }
+    ]
+let orderFormInitialized = false;
+let orderFormState = {
+  product_id: '',
+  quantity: ''
+};
+
+function displayLocalProducts() {
+  const productsContainer = document.getElementById('products-container');
+  if (productsContainer) {
+    productsContainer.innerHTML = '';
+    localProducts.forEach(product => {
+      const productCard = document.createElement('div');
+      productCard.className = 'product-card';
+      productCard.innerHTML = `
+        <img src="${product.image_url}" alt="${product.name}" class="product-image">
+        <div class="product-card-content">
+          <h3 class="product-name">${product.name}</h3>
+          <p class="product-description">${product.description}</p>
+          <p class="product-price"><strong>Price:</strong> $${parseFloat(product.price).toFixed(2)}</p>
+          <p class="product-stock"><strong>Stock:</strong> ${product.stock}</p>
+        </div>
+      `;
+      productsContainer.appendChild(productCard);
+    });
+  }
+}
+
+function populateOrderItemDropdown() {
+  const select = document.getElementById('itemSelect');
+  if (!select) return;
+  select.innerHTML = '<option value="">-- Choose an item --</option>';
+  localProducts.forEach(product => {
+    const option = document.createElement('option');
+    option.value = product.id;
+    option.textContent = `${product.name} - $${product.price.toFixed(2)} (Stock: ${product.stock})`;
+    select.appendChild(option);
+  });
+}
+
+function setupOrderForm() {
+  if (orderFormInitialized) return;
+  orderFormInitialized = true;
+
+  const form = document.getElementById('orderForm');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const productInput = document.getElementById('itemSelect');
+    const qtyInput = document.getElementById('quantityInput');
+    if (!productInput || !qtyInput) return;
+
+    const productId = productInput.value;
+    const quantity = parseInt(qtyInput.value);
+
+    if (!productId || isNaN(quantity) || quantity <= 0) {
+      alert('Please select a valid item and quantity.');
+      return;
+    }
+
+    const orderData = {
+      items: [{ product_id: productId, quantity: quantity }]
+    };
+
+    try {
+      const res = await fetch('http://localhost:5000/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+      });
+
+      const result = await res.json();
+      if (res.ok) {
+        alert('Order placed successfully! Order ID: ' + result.order_id);
+        form.reset();
+        orderFormState = { product_id: '', quantity: '' };
+      } else {
+        alert('Order failed: ' + (result.error || 'Unknown error'));
+      }
+    } catch (err) {
+      console.error('Order error:', err);
+      alert('Failed to place order. See console for details.');
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const navLinks = document.querySelectorAll('[data-page]');
+  const sections = document.querySelectorAll('section');
+
+  function showSection(id) {
+    // Save order form state before switching
+    const currentSelect = document.getElementById('itemSelect');
+    const currentQty = document.getElementById('quantityInput');
+    if (currentSelect && currentQty) {
+      orderFormState.product_id = currentSelect.value;
+      orderFormState.quantity = currentQty.value;
+    }
+
+    sections.forEach(sec => sec.classList.remove('active'));
+    const section = document.getElementById(id);
+    if (section) {
+      section.classList.add('active');
+      if (id === 'products-page') displayLocalProducts();
+      if (id === 'order-page') {
+        populateOrderItemDropdown();
+        setupOrderForm();
+
+        const itemSelect = document.getElementById('itemSelect');
+        const qtyInput = document.getElementById('quantityInput');
+        if (itemSelect) itemSelect.value = orderFormState.product_id;
+        if (qtyInput) qtyInput.value = orderFormState.quantity;
+      }
+    }
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const pageId = link.getAttribute('data-page');
+      if (pageId) showSection(pageId);
+    });
+  });
+});
+
+</script>
+
+</body>
+</html>
